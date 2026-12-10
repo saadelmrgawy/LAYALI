@@ -1282,3 +1282,17 @@ html.pre-seen .pre { display: none; }
   .look__frame { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 7px var(--cream), 0 0 0 8.5px color-mix(in srgb, var(--gold) 70%, transparent), 0 24px 40px -26px rgba(20,11,7,.55); }
   .look.is-in .look__frame { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--gold), 0 30px 46px -26px rgba(20,11,7,.65); }
 }
+/* lookbook on phones: centred window, neighbours peek in (closed), nothing clipped */
+@media (max-width: 749px) {
+  .looks__row { grid-auto-columns: 64vw; gap: 20px; padding: 26px 18vw 14px; margin-inline: calc(var(--gut) * -1); scroll-padding-inline: 0; overscroll-behavior-x: contain; }
+  .look { scroll-snap-align: center; scroll-snap-stop: always; }
+  .look:hover .look__frame { transform: none; }
+  .look:not(.is-in) .look__frame { transform: scale(.94); }
+  .look__frame { transition: transform .8s var(--ease-out), box-shadow .8s; }
+  .look:not(.is-in) .look__num { opacity: .9; }
+}
+/* windows are always visible (closed); only the doors animate */
+.look[data-reveal] { opacity: 1; transform: none; }
+/* horizontal carousels never scroll vertically inside themselves */
+.looks__row, .portals, .reviews__track, .clist__row, .pdp__thumbs { overflow-y: hidden; overscroll-behavior-y: auto; touch-action: pan-x pan-y; }
+@media (max-width: 749px) { .looks__row { padding-bottom: 20px; } }
