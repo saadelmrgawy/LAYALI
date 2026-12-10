@@ -61,24 +61,31 @@
 
 <div class="mmenu" id="MobileMenu" aria-hidden="true">
   <div class="mmenu__pattern" aria-hidden="true"></div>
-  <button class="icon-btn mmenu__close" type="button" data-close-menu aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
-  <div class="mmenu__arch">
-    {% render 'art-moon', class: 'mmenu__moon' %}
+  {% render 'art-moon', class: 'mmenu__moon' %}
+  <div class="mmenu__panel">
+    <div class="mmenu__top">
+      <a class="mmenu__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'logo-layali', tagline: false %}</a>
+      <button class="icon-btn mmenu__close" type="button" data-close-menu aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
     {%- if section.blocks.size > 0 -%}
       <p class="mmenu__label">{{ section.settings.categories_label }}</p>
-      <div class="mmenu__cats">
+      <nav class="mmenu__cats" aria-label="{{ section.settings.categories_label }}">
         {%- for block in section.blocks -%}
-          {% render 'mood-portal', collection: block.settings.collection, title: block.settings.title, mood: block.settings.mood, index: forloop.index0, portal_size: 'sm' %}
+          {% render 'mood-row', collection: block.settings.collection, title: block.settings.title, mood: block.settings.mood, index: forloop.index0 %}
         {%- endfor -%}
-      </div>
+      </nav>
     {%- endif -%}
-    <nav class="mmenu__nav">
+    <nav class="mmenu__links" aria-label="{{ 'general.menu' | t }}">
       {%- for link in menu.links -%}
-        <a href="{{ link.url }}" style="--i: {{ forloop.index0 }}">{{ link.title }}</a>
-        {%- for child in link.links -%}<a class="mmenu__child" href="{{ child.url }}" style="--i: {{ forloop.index0 }}">{{ child.title }}</a>{%- endfor -%}
+        <a href="{{ link.url }}" style="--i: {{ forloop.index0 | plus: 5 }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
       {%- endfor -%}
     </nav>
-    {% render 'social-links', class: 'mmenu__social' %}
+    <div class="mmenu__foot">
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="mmenu__acc" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'user' %}<span>{{ 'customer.account' | t }}</span></a>
+      {%- endif -%}
+      {% render 'social-links', class: 'mmenu__social' %}
+    </div>
   </div>
 </div>
 

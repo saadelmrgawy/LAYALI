@@ -1296,3 +1296,45 @@ html.pre-seen .pre { display: none; }
 /* horizontal carousels never scroll vertically inside themselves */
 .looks__row, .portals, .reviews__track, .clist__row, .pdp__thumbs { overflow-y: hidden; overscroll-behavior-y: auto; touch-action: pan-x pan-y; }
 @media (max-width: 749px) { .looks__row { padding-bottom: 20px; } }
+/* ---------- Side menu (phones/tablets): one screen, no scrolling ---------- */
+.mmenu { display: block; place-items: unset; padding: 0; overflow: hidden; height: 100vh; height: 100dvh; }
+.mmenu__moon { position: absolute; width: 230px; top: -70px; inset-inline-start: -70px; opacity: .55; pointer-events: none; }
+.mmenu__panel { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; gap: clamp(8px, 1.6dvh, 16px); max-width: 520px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 18px max(14px, env(safe-area-inset-bottom)); }
+.mmenu__top { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.mmenu__logo { display: block; height: 44px; color: var(--cream); }
+.mmenu__logo .logo-svg { height: 100%; width: auto; }
+.mmenu__close { position: static; color: var(--cream); background: color-mix(in srgb, var(--cream) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent); }
+.mmenu__label { margin: 0; font-size: 12.5px; color: var(--gold-2); letter-spacing: .03em; display: flex; align-items: center; gap: 10px; }
+.mmenu__label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 50%, transparent), transparent); }
+.mmenu__cats { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.1dvh, 10px); margin: 0; }
+.mcat { position: relative; flex: 1 1 0; min-height: 44px; max-height: 76px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 16px; overflow: hidden; color: var(--m-ink); background: linear-gradient(90deg, var(--m-bg2), var(--m-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-acc) 40%, transparent); opacity: 0; transform: translateX(-16px); transition: opacity .5s, transform .6s var(--ease-out); transition-delay: calc(.15s + var(--i) * .05s); }
+.mood-umrah.mcat, .mood-sets.mcat { color: var(--m-ink); }
+.mcat__emb { flex: none; display: grid; place-items: center; width: clamp(34px, 5dvh, 42px); aspect-ratio: 1; border-radius: 50%; color: var(--m-acc); background: color-mix(in srgb, var(--m-acc) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-acc) 50%, transparent); }
+.mcat__emb .mood-icon { width: 58%; height: 58%; }
+.mcat__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.mcat__txt b { font-family: var(--f-display); font-size: clamp(18px, 2.6dvh, 22px); font-weight: 700; }
+.mcat__txt small { font-size: 12px; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mcat__go { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--m-ink) 10%, transparent); }
+.mcat__go .icon { width: 14px; height: 14px; }
+.mcat:active { transform: scale(.98); }
+.mmenu__links { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mmenu__links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--cream); background: color-mix(in srgb, var(--cream) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent); text-align: center; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .6s var(--ease-out), background .3s; transition-delay: calc(.15s + var(--i) * .05s); }
+.mmenu__links a[aria-current] { color: var(--night); background: var(--gold-2); }
+.mmenu__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; border-top: 1px solid color-mix(in srgb, var(--gold) 20%, transparent); }
+.mmenu__acc { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-2); font-size: 14px; font-weight: 500; padding: 8px 0; }
+.mmenu__acc .icon { width: 20px; height: 20px; }
+.mmenu__social { margin: 0; gap: 6px; }
+.mmenu__social a { width: 38px; height: 38px; }
+.mmenu.is-open .mcat, .mmenu.is-open .mmenu__links a { opacity: 1; transform: none; }
+@media (max-height: 620px) {
+  .mcat__txt small { display: none; }
+  .mmenu__links a { min-height: 38px; font-size: 14px; }
+  .mmenu__logo { height: 36px; }
+}
+.mmenu__moon { inset-inline-start: auto; left: 18%; top: -120px; width: 220px; opacity: .3; }
+.mcat { max-height: 88px; }
+.mmenu__cats { flex: 0 1 auto; }
+.mmenu__label { margin-top: auto; }
+.mmenu__links { margin-bottom: auto; }
+.mcat { flex: none; height: clamp(50px, 8.6dvh, 80px); min-height: 0; max-height: none; }
+.mmenu__links a { min-height: clamp(40px, 6dvh, 52px); }

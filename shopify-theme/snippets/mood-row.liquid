@@ -1,0 +1,27 @@
+{%- comment -%} Compact category row for the side menu. Params: collection, title, mood, index {%- endcomment -%}
+{%- capture m -%}{% render 'mood-detect', collection: collection, mood: mood %}{%- endcapture -%}
+{%- assign m = m | strip -%}
+{%- liquid
+  case m
+    when 'umrah'
+      assign tag = 'moods.umrah' | t
+      assign fallback = 'عمرة'
+    when 'sets'
+      assign tag = 'moods.sets' | t
+      assign fallback = 'أطقم'
+    when 'soiree'
+      assign tag = 'moods.soiree' | t
+      assign fallback = 'سواريه'
+    when 'winter'
+      assign tag = 'moods.winter' | t
+      assign fallback = 'شتوي'
+    else
+      assign tag = 'moods.abaya' | t
+      assign fallback = 'عبايات'
+  endcase
+-%}
+<a class="mcat mood mood-{{ m }}" href="{{ collection.url | default: routes.collections_url }}" style="--i: {{ index }}">
+  <span class="mcat__emb">{% render 'mood-art', mood: m, kind: 'icon' %}</span>
+  <span class="mcat__txt"><b>{{ title | default: collection.title | default: fallback }}</b><small>{{ tag }}</small></span>
+  <span class="mcat__go">{% render 'icon', name: 'chevron' %}</span>
+</a>
