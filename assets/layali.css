@@ -1265,3 +1265,14 @@ html.pre-seen .pre { display: none; }
   .pdp__buy { max-width: 520px; margin-inline: auto; }
   .pdp__dyn { max-width: 520px; margin-inline: auto; }
 }
+/* Footer: every column centred, on every screen */
+.ftr__brand { text-align: center; display: grid; justify-items: center; }
+.ftr__about { margin-inline: auto; }
+.ftr__col { text-align: center; }
+.ftr__col .rte p { margin-inline: auto; max-width: 260px; }
+.ftr__social, .ftr__brand .social { justify-content: center; }
+@media (min-width: 750px) and (max-width: 1140px) {
+  .ftr__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ftr__brand { grid-column: 1 / -1; }
+  .ftr__grid > .ftr__col:last-child:nth-child(even) { grid-column: auto; }
+}
