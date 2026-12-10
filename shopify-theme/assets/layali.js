@@ -722,23 +722,30 @@
     wake();
   }
 
-  /* ---------- lookbook windows: each one opens as you swipe to it (phones) or scroll to it ---------- */
+  /* ---------- lookbook windows: closed until you reach them, each opens as you swipe onto it ---------- */
   function lookDoors(scope = document) {
     $$('.looks__row', scope).forEach(row => {
       const looks = $$('.look', row); if (!looks.length) return;
       if (!('IntersectionObserver' in window)) { looks.forEach(l => l.classList.add('is-in')); return; }
-      let io;
+      const ratio = new Map(looks.map(l => [l, 0]));
+      let rowSeen = false, swipe = false, io, vio;
+      const apply = () => looks.forEach(l => {
+        const r = ratio.get(l), open = l.classList.contains('is-in');
+        if (rowSeen && r >= .6 && !open) {
+          l.classList.add('is-in');
+          const ch = $('[data-char]', l); ch && L.react && setTimeout(() => L.react(ch, 'hello'), 1000);
+        } else if (open && (!rowSeen || (swipe && r < .2))) l.classList.remove('is-in');
+      });
       const setup = () => {
         io && io.disconnect();
-        const swipe = row.scrollWidth > row.clientWidth + 4;
+        swipe = row.scrollWidth > row.clientWidth + 4;
         row.classList.toggle('is-swipe', swipe);
-        io = new IntersectionObserver(es => es.forEach(e => {
-          const l = e.target;
-          if (e.intersectionRatio >= .6) { if (!l.classList.contains('is-in')) { l.classList.add('is-in'); const ch = $('[data-char]', l); ch && L.react && setTimeout(() => L.react(ch, 'hello'), swipe ? 900 : 1400); } }
-          else if (swipe && e.intersectionRatio < .15) l.classList.remove('is-in');
-        }), { root: swipe ? row : null, threshold: [0, .15, .6, 1] });
+        io = new IntersectionObserver(es => { es.forEach(e => ratio.set(e.target, e.intersectionRatio)); apply(); },
+          { root: swipe ? row : null, threshold: [0, .2, .6, .8, 1] });
         looks.forEach(l => io.observe(l));
       };
+      vio = new IntersectionObserver(([e]) => { rowSeen = e.intersectionRatio >= .45; apply(); }, { threshold: [0, .45, .7] });
+      vio.observe(row);
       setup();
       let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(setup, 250); });
     });

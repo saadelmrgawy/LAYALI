@@ -1276,3 +1276,9 @@ html.pre-seen .pre { display: none; }
   .ftr__brand { grid-column: 1 / -1; }
   .ftr__grid > .ftr__col:last-child:nth-child(even) { grid-column: auto; }
 }
+/* lookbook on phones: clear gap, visible gold frame, room for the ring */
+@media (max-width: 749px) {
+  .looks__row { gap: 26px; padding-block: 14px 10px; grid-auto-columns: 70%; }
+  .look__frame { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 7px var(--cream), 0 0 0 8.5px color-mix(in srgb, var(--gold) 70%, transparent), 0 24px 40px -26px rgba(20,11,7,.55); }
+  .look.is-in .look__frame { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--gold), 0 30px 46px -26px rgba(20,11,7,.65); }
+}
