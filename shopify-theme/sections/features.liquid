@@ -1,0 +1,34 @@
+<section class="section feats feats--{{ section.settings.bg }}">
+  <div class="wrap feats__row">
+    {%- for block in section.blocks -%}
+      <div class="feat" data-reveal style="--d: {{ forloop.index0 | times: 100 }}ms" {{ block.shopify_attributes }}>
+        <span class="feat__icon">{% render 'art-star', class: 'feat__star' %}{% render 'icon', name: block.settings.icon %}</span>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "مميزات",
+  "settings": [
+    { "type": "select", "id": "bg", "label": "الخلفية", "options": [{ "value": "cream", "label": "كريمي" }, { "value": "sand", "label": "رملي" }, { "value": "night", "label": "ليلي" }], "default": "sand" }
+  ],
+  "blocks": [{ "type": "feature", "name": "ميزة", "settings": [
+    { "type": "select", "id": "icon", "label": "الأيقونة", "options": [
+      { "value": "truck", "label": "شحن" }, { "value": "return", "label": "استبدال" }, { "value": "cash", "label": "دفع عند الاستلام" },
+      { "value": "fabric", "label": "خامة" }, { "value": "ruler", "label": "مقاسات" }, { "value": "heart", "label": "قلب" }
+    ], "default": "truck" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "شحن مجاني" },
+    { "type": "text", "id": "text", "label": "الوصف", "default": "على الطلبات من 1,500 جنيه" }
+  ] }],
+  "max_blocks": 6,
+  "presets": [{ "name": "مميزات", "blocks": [
+    { "type": "feature", "settings": { "icon": "truck", "title": "شحن مجاني", "text": "على الطلبات من 1,500 جنيه" } },
+    { "type": "feature", "settings": { "icon": "cash", "title": "الدفع عند الاستلام", "text": "ادفعي لما الأوردر يوصلك" } },
+    { "type": "feature", "settings": { "icon": "return", "title": "استبدال سهل", "text": "حسب سياسة الاستبدال عندنا" } },
+    { "type": "feature", "settings": { "icon": "fabric", "title": "خامات مختارة", "text": "صوف وكريب وكتان بجودة عالية" } }
+  ] }]
+}
+{% endschema %}

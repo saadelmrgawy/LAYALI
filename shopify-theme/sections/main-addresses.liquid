@@ -1,0 +1,28 @@
+<section class="acct acct--wide">
+  <div data-stars="90" aria-hidden="true"></div>
+  <div class="acct__card">
+    <p><a href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a></p>
+    <h1>{{ 'customer.addresses' | t }}</h1>
+    {%- paginate customer.addresses by 10 -%}
+      {%- for address in customer.addresses -%}
+        <div class="addr">
+          {{ address | format_address }}
+          {%- form 'customer_address', address -%}
+            <details><summary>{{ 'customer.edit' | t }}</summary>
+              {% render 'address-fields', form: form, address: address %}
+              <button class="btn btn--gold" type="submit">{{ 'customer.save' | t }}</button>
+            </details>
+          {%- endform -%}
+        </div>
+      {%- endfor -%}
+    {%- endpaginate -%}
+    <h2>{{ 'customer.add_address' | t }}</h2>
+    {%- form 'customer_address', customer.new_address, class: 'form-card' -%}
+      {% render 'address-fields', form: form, address: customer.new_address %}
+      <button class="btn btn--gold" type="submit">{{ 'customer.save' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "العناوين", "settings": [] }
+{% endschema %}

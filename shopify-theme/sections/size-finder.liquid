@@ -1,0 +1,56 @@
+<section class="section sizes" data-sizes>
+  <div class="wrap sizes__grid">
+    <div class="sizes__stage">
+      <div class="sizes__arch"><div data-stars="30"></div></div>
+      <div class="sizes__fig" data-size-fig>{% render 'layali-figure', look: 'cocoa', depth: true %}</div>
+      <div class="sizes__tape" aria-hidden="true"><i data-size-mark></i></div>
+      <div class="sizes__bubble" data-size-bubble>{{ section.blocks.first.settings.size }}</div>
+    </div>
+    <div class="sizes__panel">
+      {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text, align: 'start' %}
+      <div class="sizes__chips" role="tablist">
+        {%- for block in section.blocks -%}
+          <button class="chip{% if forloop.first %} is-on{% endif %}" type="button" role="tab" data-size-chip
+            data-size="{{ block.settings.size | escape }}" data-fits="{{ block.settings.fits | escape }}" data-bust="{{ block.settings.bust | escape }}" data-length="{{ block.settings.length | escape }}"
+            data-scale="{{ forloop.index0 | times: 7 | plus: 100 }}" {{ block.shopify_attributes }}>{{ block.settings.size }}</button>
+        {%- endfor -%}
+      </div>
+      {%- assign f = section.blocks.first.settings -%}
+      <div class="sizes__card">
+        <div class="sizes__big" data-size-big>{{ f.size }}</div>
+        <dl>
+          <div><dt>{{ 'sizes.fits' | t }}</dt><dd data-size-fits>{{ f.fits }}</dd></div>
+          <div><dt>{{ 'sizes.bust' | t }}</dt><dd data-size-bust>{{ f.bust }}</dd></div>
+          <div><dt>{{ 'sizes.length' | t }}</dt><dd data-size-length>{{ f.length }}</dd></div>
+        </dl>
+      </div>
+      <p class="sizes__note">{{ section.settings.note }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "اعرفي مقاسك",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Find your fit" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "مقاسك من M لحد 4XL" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>دوسي على المقاس، والرسمة هتتغير معاكي، وهتعرفي بالظبط يناسب مين.</p>" },
+    { "type": "text", "id": "note", "label": "ملاحظة", "default": "المقاسات تقريبية، ولو إنتِ بين مقاسين خدي الأكبر. ولو محتارة كلّمينا على واتساب." }
+  ],
+  "blocks": [{ "type": "size", "name": "مقاس", "settings": [
+    { "type": "text", "id": "size", "label": "المقاس", "default": "M" },
+    { "type": "text", "id": "fits", "label": "يناسب", "default": "وزن من 55 لـ 65 كجم" },
+    { "type": "text", "id": "bust", "label": "الصدر", "default": "100 سم" },
+    { "type": "text", "id": "length", "label": "الطول", "default": "140 سم" }
+  ] }],
+  "max_blocks": 8,
+  "presets": [{ "name": "اعرفي مقاسك", "blocks": [
+    { "type": "size", "settings": { "size": "M", "fits": "وزن من 55 لـ 65 كجم", "bust": "100 سم", "length": "138 سم" } },
+    { "type": "size", "settings": { "size": "L", "fits": "وزن من 65 لـ 75 كجم", "bust": "108 سم", "length": "140 سم" } },
+    { "type": "size", "settings": { "size": "XL", "fits": "وزن من 75 لـ 85 كجم", "bust": "116 سم", "length": "142 سم" } },
+    { "type": "size", "settings": { "size": "2XL", "fits": "وزن من 85 لـ 95 كجم", "bust": "124 سم", "length": "144 سم" } },
+    { "type": "size", "settings": { "size": "3XL", "fits": "وزن من 95 لـ 105 كجم", "bust": "132 سم", "length": "146 سم" } },
+    { "type": "size", "settings": { "size": "4XL", "fits": "وزن من 105 لـ 120 كجم", "bust": "140 سم", "length": "148 سم" } }
+  ] }]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_night": "#140b07",
+      "color_night_2": "#2a170e",
+      "color_dusk": "#5a3220",
+      "color_cocoa": "#5d3013",
+      "color_cream": "#f8f2e9",
+      "color_sand": "#ecdfcb",
+      "color_gold": "#c9a063",
+      "color_gold_light": "#ecd3a0",
+      "color_ink": "#2a160c",
+      "logo_width": 120,
+      "enable_preloader": true,
+      "preloader_text": "كل ليلة… حكاية أناقة",
+      "enable_vine": true,
+      "enable_cursor": true,
+      "show_second_image": true,
+      "show_quick_add": true,
+      "show_vendor": false,
+      "card_radius": 14,
+      "cart_type": "drawer",
+      "free_shipping_threshold": 1500,
+      "preloader_scope": "all"
+    }
+  }
+}

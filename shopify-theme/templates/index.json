@@ -1,0 +1,406 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-nights",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "1,500 ج",
+            "label": "شحن مجاني من"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "M – 4XL",
+            "label": "مقاسات لكل الأجسام"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "Winter",
+            "label": "كوليكشن 2026"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "كوليكشن الشتاء 2026",
+        "heading": "أناقتك… حكاية من ألف ليلة",
+        "text": "<p>عبايات وفساتين وأطقم للمحجبات، بخامات دافية وتفاصيل تليق بكل ليلة حلوة في حياتك.</p>",
+        "btn1_label": "تسوقي الكوليكشن",
+        "btn2_label": "اكتشفي الأقسام",
+        "show_lanterns": true,
+        "show_skyline": true,
+        "stars": 220,
+        "height": 100
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "a": {
+          "type": "item",
+          "settings": {
+            "text": "عبايات"
+          }
+        },
+        "b": {
+          "type": "item",
+          "settings": {
+            "text": "فساتين سواريه"
+          }
+        },
+        "c": {
+          "type": "item",
+          "settings": {
+            "text": "أطقم خروج"
+          }
+        },
+        "d": {
+          "type": "item",
+          "settings": {
+            "text": "عبايات عمرة"
+          }
+        },
+        "e": {
+          "type": "item",
+          "settings": {
+            "text": "Fashion and Style"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "settings": {
+        "style": "cream",
+        "speed": 30
+      }
+    },
+    "winter": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Winter Collection",
+        "title": "كوليكشن الشتاء",
+        "text": "<p>دفا الصوف وأناقة القصّة، في قطع مختارة للموسم.</p>",
+        "limit": 8,
+        "columns": "4",
+        "bg": "cream",
+        "show_all": true
+      }
+    },
+    "cats": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "mood": "abaya",
+            "title": "عبايات"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "mood": "umrah",
+            "title": "عمرة"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "mood": "sets",
+            "title": "أطقم"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "mood": "soiree",
+            "title": "سواريه"
+          }
+        },
+        "c5": {
+          "type": "collection",
+          "settings": {
+            "mood": "winter",
+            "title": "شتوي"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "kicker": "Shop by category",
+        "title": "اختاري ليلتك",
+        "text": "<p>كل قسم عالم لوحده، بألوانه وحكايته.</p>"
+      }
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "kicker": "حكايتنا",
+        "quote": "الأناقة الحقيقية في الحشمة… وكل بنت تستاهل تحس إنها نجمة ليلتها.",
+        "text": "<p>في ليالي بنآمن إن اللبس طريقتك تعبّري بيها عن نفسك. عشان كده بنختار الخامات بعناية، وبنوفّر مقاسات من M لحد 4XL، علشان كل واحدة تلاقي نفسها.</p>",
+        "sign": "— فريق ليالي",
+        "seal_text": "LAYALI ✦ FASHION AND STYLE ✦ LAYALI ✦",
+        "btn_label": "اعرفي عننا أكتر"
+      }
+    },
+    "looks": {
+      "type": "lookbook-arches",
+      "blocks": {
+        "l1": {
+          "type": "look",
+          "settings": {
+            "title": "ليلة العيد",
+            "subtitle": "عبايات بتفاصيل دهبي",
+            "look": "cocoa"
+          }
+        },
+        "l2": {
+          "type": "look",
+          "settings": {
+            "title": "ليلة السهرة",
+            "subtitle": "فساتين سواريه ناعمة",
+            "look": "night"
+          }
+        },
+        "l3": {
+          "type": "look",
+          "settings": {
+            "title": "ليلة العمرة",
+            "subtitle": "عبايات مريحة وواسعة",
+            "look": "olive"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "settings": {
+        "kicker": "Lookbook",
+        "title": "لكل ليلة لوك",
+        "text": "<p>قرّبي من أي شباك، هيتفتحلك ويوريكي اللوك.</p>"
+      }
+    },
+    "sizes": {
+      "type": "size-finder",
+      "blocks": {
+        "m": {
+          "type": "size",
+          "settings": {
+            "size": "M",
+            "fits": "وزن من 55 لـ 65 كجم",
+            "bust": "100 سم",
+            "length": "138 سم"
+          }
+        },
+        "l": {
+          "type": "size",
+          "settings": {
+            "size": "L",
+            "fits": "وزن من 65 لـ 75 كجم",
+            "bust": "108 سم",
+            "length": "140 سم"
+          }
+        },
+        "xl": {
+          "type": "size",
+          "settings": {
+            "size": "XL",
+            "fits": "وزن من 75 لـ 85 كجم",
+            "bust": "116 سم",
+            "length": "142 سم"
+          }
+        },
+        "x2": {
+          "type": "size",
+          "settings": {
+            "size": "2XL",
+            "fits": "وزن من 85 لـ 95 كجم",
+            "bust": "124 سم",
+            "length": "144 سم"
+          }
+        },
+        "x3": {
+          "type": "size",
+          "settings": {
+            "size": "3XL",
+            "fits": "وزن من 95 لـ 105 كجم",
+            "bust": "132 سم",
+            "length": "146 سم"
+          }
+        },
+        "x4": {
+          "type": "size",
+          "settings": {
+            "size": "4XL",
+            "fits": "وزن من 105 لـ 120 كجم",
+            "bust": "140 سم",
+            "length": "148 سم"
+          }
+        }
+      },
+      "block_order": [
+        "m",
+        "l",
+        "xl",
+        "x2",
+        "x3",
+        "x4"
+      ],
+      "settings": {
+        "kicker": "Find your fit",
+        "title": "مقاسك من M لحد 4XL",
+        "text": "<p>دوسي على المقاس، والرسمة هتتغير معاكي، وهتعرفي بالظبط يناسب مين.</p>",
+        "note": "المقاسات تقريبية، ولو إنتِ بين مقاسين خدي الأكبر. ولو محتارة كلّمينا على واتساب."
+      }
+    },
+    "video": {
+      "type": "video-arch",
+      "settings": {
+        "kicker": "Layali in motion",
+        "title": "شوفي الخامة وهي بتتحرك",
+        "text": "<p>كل قطعة ليها حركة. الفيديو بيشتغل لوحده أول ما توصليله.</p>",
+        "btn_label": "تسوقي اللوك"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "text": "اكتبي هنا رأي حقيقي من عميلة (انسخيه من صفحتك أو من الريفيوهات).",
+            "name": "اسم العميلة",
+            "city": "المدينة",
+            "rating": 5
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "text": "اكتبي هنا رأي حقيقي من عميلة (انسخيه من صفحتك أو من الريفيوهات).",
+            "name": "اسم العميلة",
+            "city": "المدينة",
+            "rating": 5
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "text": "اكتبي هنا رأي حقيقي من عميلة (انسخيه من صفحتك أو من الريفيوهات).",
+            "name": "اسم العميلة",
+            "city": "المدينة",
+            "rating": 5
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "text": "اكتبي هنا رأي حقيقي من عميلة (انسخيه من صفحتك أو من الريفيوهات).",
+            "name": "اسم العميلة",
+            "city": "المدينة",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "kicker": "Reviews",
+        "title": "كلام عميلاتنا"
+      }
+    },
+    "feats": {
+      "type": "features",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "شحن مجاني",
+            "text": "على الطلبات من 1,500 جنيه"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon": "ruler",
+            "title": "من M لحد 4XL",
+            "text": "مقاسات لكل الأجسام"
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon": "return",
+            "title": "استبدال سهل",
+            "text": "حسب سياسة الاستبدال عندنا"
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon": "fabric",
+            "title": "خامات مختارة",
+            "text": "دافية وناعمة ومريحة"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "bg": "sand"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "kicker": "Newsletter",
+        "title": "خليكي أول واحدة تعرف",
+        "text": "<p>الكوليكشنز الجديدة والعروض بتوصلك قبل أي حد.</p>"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "winter",
+    "cats",
+    "story",
+    "looks",
+    "sizes",
+    "video",
+    "reviews",
+    "feats",
+    "news"
+  ]
+}

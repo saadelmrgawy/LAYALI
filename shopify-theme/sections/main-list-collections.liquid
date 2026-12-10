@@ -1,0 +1,25 @@
+<section class="lcoll">
+  <header class="page-hero page-hero--sm">
+    <div data-stars="90" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner"><h1 class="page-hero__title" data-intro>{{ section.settings.title }}</h1></div>
+    {% render 'art-skyline', class: 'page-hero__city' %}
+  </header>
+  <div class="wrap clist__row clist__row--wrap">
+    {%- for collection in collections -%}
+      <a class="clist__item" href="{{ collection.url }}" data-reveal style="--d: {{ forloop.index0 | modulo: 5 | times: 80 }}ms">
+        <span class="clist__arch">
+          {%- if collection.featured_image -%}
+            {{ collection.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: collection.title | escape }}
+          {%- else -%}
+            {%- assign lk = 'cocoa,night,olive' | split: ',' -%}{%- assign k = forloop.index0 | modulo: 3 -%}
+            {% render 'layali-figure', look: lk[k], class: 'clist__fig' %}
+          {%- endif -%}
+        </span>
+        <span class="clist__name">{{ collection.title }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "كل الأقسام", "settings": [{ "type": "text", "id": "title", "label": "العنوان", "default": "كل الأقسام" }] }
+{% endschema %}

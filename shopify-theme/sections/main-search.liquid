@@ -1,0 +1,33 @@
+{%- paginate search.results by 16 -%}
+<section class="srch">
+  <header class="page-hero page-hero--sm">
+    <div data-stars="80" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <h1 class="page-hero__title">{{ 'search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" class="srch__form" role="search">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
+        <input type="hidden" name="type" value="product">
+        <button class="btn btn--gold" type="submit">{{ 'search.submit' | t }}</button>
+      </form>
+      {%- if search.performed -%}<p class="page-hero__count">{{ 'search.count' | t: count: search.results_count, terms: search.terms }}</p>{%- endif -%}
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="grid grid--4">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}
+          {% render 'product-card', product: item, index: forloop.index0 %}
+        {%- else -%}
+          <a class="srch__item" href="{{ item.url }}"><b>{{ item.title }}</b><span>{{ item.content | strip_html | truncate: 120 }}</span></a>
+        {%- endif -%}
+      {%- else -%}
+        {%- if search.performed -%}<div class="empty">{% render 'art-lantern', class: 'empty__lantern' %}<p>{{ 'search.none' | t }}</p></div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "نتائج البحث", "settings": [] }
+{% endschema %}

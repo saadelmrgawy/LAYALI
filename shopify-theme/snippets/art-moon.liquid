@@ -1,0 +1,10 @@
+{%- comment -%} Crescent moon. The halo turns on its own GPU layer; the disc never repaints. Param: class {%- endcomment -%}
+<div class="moon {{ class }}" aria-hidden="true">
+  <svg class="moon__halo" viewBox="0 0 400 400"><g fill="none" stroke="#ecd3a0" stroke-width="1.2" opacity=".55"><rect x="96" y="96" width="208" height="208"/><rect x="96" y="96" width="208" height="208" transform="rotate(45 200 200)"/><circle cx="200" cy="200" r="150" stroke-dasharray="2 9"/></g></svg>
+  <svg class="moon__disc" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="200" fill="url(#mnGlow)"/>
+    <circle cx="200" cy="200" r="110" fill="url(#mnBody)" mask="url(#mnCut)"/>
+    <g fill="#c99a52" opacity=".35" mask="url(#mnCut)"><circle cx="150" cy="240" r="12"/><circle cx="132" cy="196" r="7"/><circle cx="176" cy="278" r="6"/></g>
+  </svg>
+  <svg class="moon__star" viewBox="0 0 40 40"><path d="M20 0 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 Z" fill="#fff3d6"/></svg>
+</div>

@@ -64,7 +64,7 @@
   /* ---------- reveal on scroll ---------- */
   let revealIO;
   function reveal(scope = document) {
-    const els = $$('[data-reveal]:not(.is-in), .pcard:not(.is-in), .look:not(.is-in)', scope);
+    const els = $$('[data-reveal]:not(.is-in):not(.look), .pcard:not(.is-in)', scope);
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
     revealIO = revealIO || new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } });
@@ -98,7 +98,7 @@
       const dens = Math.min(1.6, Math.max(.5, (+el.dataset.stars || 100) / 140));
       const sz = (v) => Math.round(v / dens) + 'px';
       let tw = '';
-      const n = Math.round(Math.min(16, 4 + dens * 7));
+      const n = Math.round(Math.min(fine ? 16 : 7, (fine ? 4 : 2) + dens * (fine ? 7 : 3)));
       for (let i = 0; i < n; i++) tw += `<i class="sky__tw" style="left:${(Math.random() * 96 + 2).toFixed(1)}%;top:${(Math.random() * 70 + 2).toFixed(1)}%;width:${(8 + Math.random() * 10).toFixed(0)}px;height:${(8 + Math.random() * 10).toFixed(0)}px;animation-duration:${(2.4 + Math.random() * 3).toFixed(1)}s;animation-delay:-${(Math.random() * 4).toFixed(1)}s"></i>`;
       el.innerHTML = `<i class="sky__l" style="background-image:url(${starTiles.a}),url(${starTiles.b}),url(${starTiles.c});background-size:${sz(420)},${sz(520)},${sz(360)}"></i>${tw}`;
       if (el.hasAttribute('data-shooting') && !reduce) {
@@ -413,8 +413,11 @@
       const set = (sel, v) => { const e = $(sel, sec); if (e) e.textContent = v; };
       chips.forEach((c, i) => c.addEventListener('click', () => {
         chips.forEach(x => x.classList.toggle('is-on', x === c));
-        const sx = 1 + i * (0.22 / Math.max(1, chips.length - 1));
-        fig.style.setProperty('--sx', sx.toFixed(3));
+        const k = i / Math.max(1, chips.length - 1);
+        const bw = .9 + k * .42;
+        fig.style.setProperty('--bw', bw.toFixed(3));
+        fig.style.setProperty('--ad', ((bw - 1) * 24).toFixed(2) + '%');
+        fig.style.setProperty('--fs', (.95 + k * .08).toFixed(3));
         sec.style.setProperty('--mark', (60 - i * (40 / Math.max(1, chips.length - 1))) + '%');
         $('[data-size-mark]', sec).style.top = (60 - i * (40 / Math.max(1, chips.length - 1))) + '%';
         set('[data-size-big]', c.dataset.size); set('[data-size-fits]', c.dataset.fits); set('[data-size-bust]', c.dataset.bust); set('[data-size-length]', c.dataset.length);
@@ -671,8 +674,11 @@
     const point = (x, y) => { px = x; py = y; if (!raf) raf = requestAnimationFrame(look); };
     addEventListener('pointermove', e => point(e.clientX, e.clientY), { passive: true });
     // touch screens: look toward the scroll direction
-    let lastY = scrollY;
-    addEventListener('scroll', () => { if (fine) return; const d = scrollY - lastY; lastY = scrollY; point(innerWidth / 2, d > 0 ? innerHeight * 1.2 : -innerHeight * .4); }, { passive: true });
+    let lastY = scrollY, lastDir = 0;
+    addEventListener('scroll', () => {
+      if (fine) return; const d = scrollY - lastY; lastY = scrollY; const dir = d > 0 ? 1 : -1;
+      if (dir !== lastDir) { lastDir = dir; point(innerWidth / 2, dir > 0 ? innerHeight * 1.2 : -innerHeight * .4); }
+    }, { passive: true });
 
     // hover = happy, tap/click = laugh
     list.forEach(c => {
@@ -716,6 +722,39 @@
     wake();
   }
 
+  /* ---------- lookbook windows: each one opens as you swipe to it (phones) or scroll to it ---------- */
+  function lookDoors(scope = document) {
+    $$('.looks__row', scope).forEach(row => {
+      const looks = $$('.look', row); if (!looks.length) return;
+      if (!('IntersectionObserver' in window)) { looks.forEach(l => l.classList.add('is-in')); return; }
+      let io;
+      const setup = () => {
+        io && io.disconnect();
+        const swipe = row.scrollWidth > row.clientWidth + 4;
+        row.classList.toggle('is-swipe', swipe);
+        io = new IntersectionObserver(es => es.forEach(e => {
+          const l = e.target;
+          if (e.intersectionRatio >= .6) { if (!l.classList.contains('is-in')) { l.classList.add('is-in'); const ch = $('[data-char]', l); ch && L.react && setTimeout(() => L.react(ch, 'hello'), swipe ? 900 : 1400); } }
+          else if (swipe && e.intersectionRatio < .15) l.classList.remove('is-in');
+        }), { root: swipe ? row : null, threshold: [0, .15, .6, 1] });
+        looks.forEach(l => io.observe(l));
+      };
+      setup();
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(setup, 250); });
+    });
+  }
+
+  /* ---------- WhatsApp button steps aside while scrolling down ---------- */
+  function fabAway() {
+    const f = $('.fab'); if (!f) return;
+    let last = scrollY, t;
+    addEventListener('scroll', () => {
+      const y = scrollY; if (Math.abs(y - last) < 6) return;
+      f.classList.toggle('is-away', y > last && y > 200); last = y;
+      clearTimeout(t); t = setTimeout(() => f.classList.remove('is-away'), 900);
+    }, { passive: true });
+  }
+
   /* ---------- pause every animation in sections that are off-screen ---------- */
   function pauseOffscreen() {
     if (!('IntersectionObserver' in window)) return;
@@ -734,12 +773,12 @@
   }
 
   /* ---------- theme editor support ---------- */
-  document.addEventListener('shopify:section:load', e => { reveal(e.target); stars(e.target); sizes(); sliders(); videos(); wishlistSync(); startIntro(); });
+  document.addEventListener('shopify:section:load', e => { reveal(e.target); lookDoors(e.target); stars(e.target); sizes(); sliders(); videos(); wishlistSync(); startIntro(); });
 
   function init() {
     preloader();
     if (!$('#Preloader')) startIntro();
-    stars(); reveal(); header(); cart(); wishlist(); product(); recs(); collection(); sizes(); sliders(); videos(); characters(); scrollFx(); heroDepth(); cursor(); account(); pauseOffscreen();
+    stars(); reveal(); header(); cart(); wishlist(); product(); recs(); collection(); sizes(); sliders(); videos(); characters(); scrollFx(); heroDepth(); cursor(); account(); pauseOffscreen(); fabAway(); lookDoors();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

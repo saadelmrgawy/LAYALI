@@ -1,0 +1,9 @@
+{%- liquid
+  assign t = product.selected_or_first_available_variant
+  if t.compare_at_price > t.price
+    assign off = t.compare_at_price | minus: t.price | times: 100 | divided_by: t.compare_at_price | floor
+  endif
+-%}
+{%- if off and off > 0 -%}
+  <span class="badge-star {{ class }}" data-badge>{% render 'art-star' %}<b>-{{ off }}%</b></span>
+{%- endif -%}

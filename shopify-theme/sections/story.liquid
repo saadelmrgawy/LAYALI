@@ -1,0 +1,47 @@
+<section class="section story" data-story>
+  <div class="story__stars" data-stars="90" aria-hidden="true"></div>
+  <div class="story__vine" aria-hidden="true">{% render 'art-sprig', class: 'story__sprig' %}</div>
+  {% render 'art-lantern', class: 'story__lantern', style: '--len: 60px; --sw: 6s' %}
+  <div class="wrap story__grid">
+    <div class="story__art" data-parallax="-0.12">
+      <div class="story__window">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 35vw, 80vw', widths: '500, 750, 1000', alt: section.settings.image.alt | escape }}
+        {%- else -%}
+          <div class="story__glow"></div>
+          {% render 'layali-figure', look: 'night', class: 'story__fig', depth: true %}
+        {%- endif -%}
+      </div>
+      <div class="story__seal" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="sealArc-{{ section.id }}" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs>
+          <text><textPath href="#sealArc-{{ section.id }}" textLength="470">{{ section.settings.seal_text }}</textPath></text></svg>
+        {% render 'art-star' %}
+      </div>
+    </div>
+    <div class="story__copy">
+      <p class="s-head__kicker" data-reveal>{{ section.settings.kicker }}</p>
+      <blockquote class="story__quote" data-scrub-words>{{ section.settings.quote }}</blockquote>
+      {%- if section.settings.text != blank -%}<div class="story__text" data-reveal>{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.sign != blank -%}<p class="story__sign" data-reveal>{{ section.settings.sign }}</p>{%- endif -%}
+      {%- if section.settings.btn_label != blank -%}
+        <a class="btn btn--ghost" data-reveal data-magnetic href="{{ section.settings.btn_link | default: routes.root_url }}"><span>{{ section.settings.btn_label }}</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "حكاية ليالي",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "حكايتنا" },
+    { "type": "textarea", "id": "quote", "label": "الجملة الكبيرة (بتنور كلمة كلمة مع السكرول)", "default": "الأناقة الحقيقية في الحشمة… وكل بنت تستاهل تحس إنها نجمة ليلتها." },
+    { "type": "richtext", "id": "text", "label": "النص", "default": "<p>في ليالي بنآمن إن اللبس طريقتك تعبّري بيها عن نفسك. عشان كده بنختار كل خامة بإيدينا، ونفصّل كل قطعة بمقاسات من M لحد 4XL، علشان كل واحدة تلاقي نفسها.</p>" },
+    { "type": "text", "id": "sign", "label": "التوقيع", "default": "— فريق ليالي" },
+    { "type": "text", "id": "seal_text", "label": "نص الختم الدوّار", "default": "LAYALI ✦ FASHION AND STYLE ✦ MADE IN EGYPT ✦" },
+    { "type": "image_picker", "id": "image", "label": "صورة (اختياري)" },
+    { "type": "text", "id": "btn_label", "label": "زرار", "default": "اعرفي عننا أكتر" },
+    { "type": "url", "id": "btn_link", "label": "رابط الزرار" }
+  ],
+  "presets": [{ "name": "حكاية ليالي" }]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+<article class="art">
+  <header class="page-hero page-hero--sm">
+    <div data-stars="80" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner">
+      <time>{{ article.published_at | time_tag: format: 'date' }}</time>
+      <h1 class="page-hero__title" data-intro>{{ article.title }}</h1>
+    </div>
+  </header>
+  <div class="wrap wrap--narrow">
+    {%- if article.image -%}<div class="art__img">{{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', alt: article.title | escape }}</div>{%- endif -%}
+    <div class="rte" data-reveal>{{ article.content }}</div>
+    <a class="btn btn--line" href="{{ blog.url }}">{% render 'icon', name: 'arrow' %}<span>{{ blog.title }}</span></a>
+  </div>
+</article>
+{% schema %}
+{ "name": "المقال", "settings": [] }
+{% endschema %}

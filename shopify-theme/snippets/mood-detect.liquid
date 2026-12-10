@@ -1,0 +1,18 @@
+{%- comment -%} Prints a mood key for a collection. Params: collection, mood (explicit override or 'auto') {%- endcomment -%}
+{%- liquid
+  assign m = mood | default: 'auto'
+  if m == 'auto'
+    assign key = collection.handle | append: ' ' | append: collection.title | downcase
+    assign m = 'abaya'
+    if key contains 'umrah' or key contains 'omra' or key contains 'عمر'
+      assign m = 'umrah'
+    elsif key contains 'set' or key contains 'طقم' or key contains 'اطقم' or key contains 'أطقم'
+      assign m = 'sets'
+    elsif key contains 'soir' or key contains 'evening' or key contains 'سواري' or key contains 'سهر'
+      assign m = 'soiree'
+    elsif key contains 'winter' or key contains 'شتو' or key contains 'شتا'
+      assign m = 'winter'
+    endif
+  endif
+  echo m
+-%}

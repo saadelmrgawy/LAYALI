@@ -1,0 +1,39 @@
+<section class="section clist">
+  <div class="wrap">
+    {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
+  </div>
+  <div class="portals" style="--n: {{ section.blocks.size }}">
+    {%- for block in section.blocks -%}
+      <div class="portals__cell" {{ block.shopify_attributes }}>
+        {% render 'mood-portal', collection: block.settings.collection, title: block.settings.title, mood: block.settings.mood, image: block.settings.image, index: forloop.index0 %}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "الأقسام",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Shop by category" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "اختاري ليلتك" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>كل قسم عالم لوحده، بألوانه وحكايته.</p>" }
+  ],
+  "blocks": [{ "type": "collection", "name": "قسم", "settings": [
+    { "type": "collection", "id": "collection", "label": "الكوليكشن" },
+    { "type": "select", "id": "mood", "label": "الهوية", "options": [
+      { "value": "auto", "label": "تلقائي من اسم الكوليكشن" }, { "value": "abaya", "label": "عبايات (ليالي دافية)" }, { "value": "umrah", "label": "عمرة (سكينة)" },
+      { "value": "sets", "label": "أطقم (إيقاع)" }, { "value": "soiree", "label": "سواريه (سهرة)" }, { "value": "winter", "label": "شتوي (دفا)" }
+    ], "default": "auto" },
+    { "type": "text", "id": "title", "label": "اسم بديل" },
+    { "type": "image_picker", "id": "image", "label": "صورة (اختياري بدل الرسمة)" }
+  ] }],
+  "max_blocks": 8,
+  "presets": [{ "name": "الأقسام", "blocks": [
+    { "type": "collection", "settings": { "mood": "abaya", "title": "عبايات" } },
+    { "type": "collection", "settings": { "mood": "umrah", "title": "عمرة" } },
+    { "type": "collection", "settings": { "mood": "sets", "title": "أطقم" } },
+    { "type": "collection", "settings": { "mood": "soiree", "title": "سواريه" } },
+    { "type": "collection", "settings": { "mood": "winter", "title": "شتوي" } }
+  ] }]
+}
+{% endschema %}

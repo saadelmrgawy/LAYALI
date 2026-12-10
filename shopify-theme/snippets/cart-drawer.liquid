@@ -1,0 +1,22 @@
+<div class="drawer" id="CartDrawer" aria-hidden="true">
+  <div class="drawer__scrim" data-close-drawer></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}">
+    <header class="drawer__head">
+      <h2>{{ 'cart.title' | t }} <span class="drawer__count" data-cart-count>{{ cart.item_count }}</span></h2>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </header>
+    <div class="ship-bar" data-ship-bar>
+      <p class="ship-bar__text" data-ship-text></p>
+      <div class="ship-bar__track"><span class="ship-bar__fill" data-ship-fill></span><span class="ship-bar__moon">{% render 'art-star' %}</span></div>
+    </div>
+    <div class="drawer__body" data-cart-items></div>
+    <footer class="drawer__foot">
+      <div class="drawer__total"><span>{{ 'cart.subtotal' | t }}</span><b data-cart-total>{{ cart.total_price | money }}</b></div>
+      <p class="drawer__note">{{ 'cart.taxes_note' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button class="btn btn--gold btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </form>
+      <a class="drawer__link" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+    </footer>
+  </aside>
+</div>

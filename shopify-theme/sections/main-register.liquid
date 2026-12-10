@@ -1,0 +1,19 @@
+<section class="acct">
+  <div data-stars="90" aria-hidden="true"></div>
+  <div class="acct__card">
+    <div class="acct__logo">{% render 'logo-layali', tagline: false %}</div>
+    <h1>{{ 'customer.create' | t }}</h1>
+    {%- form 'create_customer', class: 'form-card' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="r-first">{{ 'customer.first_name' | t }}</label><input id="r-first" type="text" name="customer[first_name]" autocomplete="given-name"></div>
+      <div class="field"><label for="r-last">{{ 'customer.last_name' | t }}</label><input id="r-last" type="text" name="customer[last_name]" autocomplete="family-name"></div>
+      <div class="field"><label for="r-email">{{ 'contact.email' | t }}</label><input id="r-email" type="email" name="customer[email]" autocomplete="email" required></div>
+      <div class="field"><label for="r-pass">{{ 'password.label' | t }}</label><input id="r-pass" type="password" name="customer[password]" autocomplete="new-password" required></div>
+      <button class="btn btn--gold btn--block" type="submit">{{ 'customer.create' | t }}</button>
+      <a class="acct__alt" href="{{ routes.account_login_url }}">{{ 'customer.login' | t }}</a>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "حساب جديد", "settings": [] }
+{% endschema %}

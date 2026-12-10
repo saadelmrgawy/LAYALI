@@ -1,0 +1,11 @@
+{%- if paginate.pages > 1 -%}
+<nav class="pager" aria-label="pagination">
+  {%- if paginate.previous -%}<a class="pager__arrow" href="{{ paginate.previous.url }}" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron' %}</a>{%- endif -%}
+  {%- for part in paginate.parts -%}
+    {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>
+    {%- elsif part.title == paginate.current_page -%}<span class="is-on" aria-current="page">{{ part.title }}</span>
+    {%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+  {%- endfor -%}
+  {%- if paginate.next -%}<a class="pager__arrow pager__arrow--next" href="{{ paginate.next.url }}" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron' %}</a>{%- endif -%}
+</nav>
+{%- endif -%}

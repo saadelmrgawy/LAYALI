@@ -1,0 +1,232 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Layali Nights",
+    "theme_version": "1.0.0",
+    "theme_author": "Layali",
+    "theme_documentation_url": "https://www.layaly-eg.com",
+    "theme_support_url": "https://www.layaly-eg.com"
+  },
+  {
+    "name": "اللوجو",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "اللوجو (للخلفيات الفاتحة)",
+        "info": "لو سبتيه فاضي هيتستخدم لوجو ليالي المرسوم في الثيم"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "لوجو فاتح (للخلفيات الغامقة)"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "عرض اللوجو",
+        "min": 70,
+        "max": 220,
+        "step": 5,
+        "unit": "px",
+        "default": 120
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "أيقونة المتصفح"
+      }
+    ]
+  },
+  {
+    "name": "الألوان",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_night",
+        "label": "ليل غامق",
+        "default": "#140b07"
+      },
+      {
+        "type": "color",
+        "id": "color_night_2",
+        "label": "ليل",
+        "default": "#2a170e"
+      },
+      {
+        "type": "color",
+        "id": "color_dusk",
+        "label": "غروب (أفق السما)",
+        "default": "#5a3220"
+      },
+      {
+        "type": "color",
+        "id": "color_cocoa",
+        "label": "بني ليالي",
+        "default": "#5d3013"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "كريمي",
+        "default": "#f8f2e9"
+      },
+      {
+        "type": "color",
+        "id": "color_sand",
+        "label": "رملي",
+        "default": "#ecdfcb"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "دهبي",
+        "default": "#c9a063"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_light",
+        "label": "دهبي فاتح",
+        "default": "#ecd3a0"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "لون الكلام",
+        "default": "#2a160c"
+      }
+    ]
+  },
+  {
+    "name": "الحركة والموشن",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_preloader",
+        "label": "مشهد الافتتاح (الهلال والشجرة والمشربية)",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "preloader_scope",
+        "label": "شاشة التحميل تظهر في",
+        "options": [
+          {
+            "value": "all",
+            "label": "كل صفحات الموقع مع كل تحميل"
+          },
+          {
+            "value": "home",
+            "label": "الصفحة الرئيسية بس"
+          }
+        ],
+        "default": "all"
+      },
+      {
+        "type": "text",
+        "id": "preloader_text",
+        "label": "جملة مشهد الافتتاح",
+        "default": "كل ليلة… حكاية أناقة"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_vine",
+        "label": "غصن ليالي اللي بيطلع مع السكرول",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cursor",
+        "label": "مؤشر دهبي بنجوم (كمبيوتر فقط)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "المنتجات",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_second_image",
+        "label": "صورة تانية عند الوقوف على المنتج",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_add",
+        "label": "إضافة سريعة بالمقاس",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_vendor",
+        "label": "اسم البراند على الكارت",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "انحناء الكروت",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "default": 14
+      }
+    ]
+  },
+  {
+    "name": "السلة",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "نوع السلة",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "درج جانبي"
+          },
+          {
+            "value": "page",
+            "label": "صفحة"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "الشحن المجاني من (جنيه)",
+        "default": 1500,
+        "info": "اكتبي 0 لإخفاء شريط الشحن المجاني"
+      }
+    ]
+  },
+  {
+    "name": "السوشيال وواتساب",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "رقم واتساب بكود الدولة",
+        "info": "مثال: 201000000000"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "إنستجرام"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "فيسبوك"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "تيك توك"
+      }
+    ]
+  }
+]

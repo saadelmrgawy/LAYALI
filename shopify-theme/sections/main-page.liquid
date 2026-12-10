@@ -1,0 +1,11 @@
+<section class="pagep">
+  <header class="page-hero page-hero--sm">
+    <div data-stars="80" aria-hidden="true"></div>
+    {% render 'art-lantern', class: 'page-hero__lantern', style: '--len: 40px; --sw: 6s' %}
+    <div class="wrap page-hero__inner"><h1 class="page-hero__title" data-intro>{{ page.title }}</h1></div>
+  </header>
+  <div class="wrap wrap--narrow rte pagep__body" data-reveal>{{ page.content }}</div>
+</section>
+{% schema %}
+{ "name": "محتوى الصفحة", "settings": [] }
+{% endschema %}

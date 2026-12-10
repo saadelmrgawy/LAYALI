@@ -1,0 +1,122 @@
+<section class="hero" data-hero style="--hero-h: {{ section.settings.height }}svh">
+  <div class="hero__sky" aria-hidden="true">
+    <div class="hero__stars" data-stars="{{ section.settings.stars }}" data-shooting></div>
+    <div class="hero__aurora"></div>
+  </div>
+
+
+  {%- if section.settings.show_lanterns -%}
+    <div class="hero__lanterns" aria-hidden="true">
+      {% render 'art-lantern', class: 'hero__lantern hero__lantern--1', style: '--len: 250px; --sw: 5.5s' %}
+      {% render 'art-lantern', class: 'hero__lantern hero__lantern--2', style: '--len: 200px; --sw: 7s' %}
+      {% render 'art-lantern', class: 'hero__lantern hero__lantern--3', style: '--len: 150px; --sw: 6.2s' %}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_skyline -%}
+    <div class="hero__city" data-depth="0.05" aria-hidden="true">{% render 'art-skyline' %}</div>
+  {%- endif -%}
+  <div class="hero__dune" aria-hidden="true"></div>
+
+  <div class="hero__inner wrap">
+    <div class="hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="hero__eyebrow" data-intro style="--d: .05s">{% render 'art-star' %}<span>{{ section.settings.eyebrow }}</span></p>
+      {%- endif -%}
+      <h1 class="hero__title" data-intro style="--d: .15s">{{ section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <div class="hero__text" data-intro style="--d: .3s">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="hero__cta" data-intro style="--d: .45s">
+        {%- if section.settings.btn1_label != blank -%}
+          <a class="btn btn--gold" data-magnetic href="{{ section.settings.btn1_link | default: routes.all_products_collection_url }}"><span>{{ section.settings.btn1_label }}</span></a>
+        {%- endif -%}
+        {%- if section.settings.btn2_label != blank -%}
+          <a class="btn btn--ghost" data-magnetic href="{{ section.settings.btn2_link | default: routes.collections_url }}"><span>{{ section.settings.btn2_label }}</span></a>
+        {%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="hero__stats" data-intro style="--d: .6s">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><b>{{ block.settings.value }}</b><span>{{ block.settings.label }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="hero__stage" data-depth="-0.08">
+      <div class="hero__moon" aria-hidden="true">{% render 'art-moon' %}</div>
+      <div class="hero__ground" aria-hidden="true"></div>
+      <svg class="hero__arch" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd3a0" stop-opacity=".16"/><stop offset="1" stop-color="#ecd3a0" stop-opacity=".02"/></linearGradient>
+        </defs>
+        <path class="hero__arch-fill" d="M20 558 V230 C20 120 110 40 200 6 C290 40 380 120 380 230 V558 Z" fill="url(#archFill)"/>
+        <path class="hero__arch-line" pathLength="1" d="M20 558 V230 C20 120 110 40 200 6 C290 40 380 120 380 230 V558"/>
+        <path class="hero__arch-line hero__arch-line--in" pathLength="1" d="M40 558 V236 C40 136 120 66 200 32 C280 66 360 136 360 236 V558"/>
+      </svg>
+      <div class="hero__lattice" aria-hidden="true"></div>
+      {%- if section.settings.image != blank -%}
+        <div class="hero__photo">
+          {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 40vw, 90vw', widths: '600, 900, 1200, 1400', alt: section.settings.image.alt | escape }}
+        </div>
+      {%- else -%}
+        <div class="hero__figs">
+          <div class="hero__fig hero__fig--side hero__fig--a">{% render 'layali-figure', look: 'night', depth: true %}</div>
+          <div class="hero__fig hero__fig--side hero__fig--b">{% render 'layali-figure', look: 'olive', depth: true %}</div>
+          <div class="hero__fig hero__fig--main" data-greeter>
+            {% render 'layali-figure', look: 'cocoa', depth: true %}
+            <p class="bubble" data-bubble aria-live="polite" data-lines="{{ section.settings.bubble_lines | escape }}"></p>
+          </div>
+        </div>
+      {%- endif -%}
+      {% render 'art-sprig', class: 'hero__sprig hero__sprig--a' %}
+      {% render 'art-sprig', class: 'hero__sprig hero__sprig--b' %}
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#MainContent" data-scroll-next aria-label="{{ 'general.scroll' | t }}">
+    <span>{{ 'general.scroll' | t }}</span><i></i>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "هيرو ليالي",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "سطر صغير فوق العنوان", "default": "كوليكشن الشتاء 2026" },
+    { "type": "text", "id": "heading", "label": "العنوان", "default": "أناقتك… حكاية من ألف ليلة" },
+    { "type": "richtext", "id": "text", "label": "الوصف", "default": "<p>عبايات وفساتين للمحجبات، متفصّلة بحب في مصر، بخامات دافية وتفاصيل تليق بكل ليلة حلوة في حياتك.</p>" },
+    { "type": "text", "id": "btn1_label", "label": "زرار 1", "default": "تسوقي الكوليكشن" },
+    { "type": "url", "id": "btn1_link", "label": "رابط زرار 1" },
+    { "type": "text", "id": "btn2_label", "label": "زرار 2", "default": "اكتشفي الأقسام" },
+    { "type": "url", "id": "btn2_link", "label": "رابط زرار 2" },
+    { "type": "image_picker", "id": "image", "label": "صورة (اختياري: بتحل محل الرسومات جوه القوس)" },
+    { "type": "textarea", "id": "bubble_lines", "label": "كلام الشخصية (كل جملة في سطر)", "default": "أهلاً بيكي في ليالي ✦\nدوسي عليا وأنا أضحكلك\nكوليكشن الشتاء نزل!\nعندنا مقاسك من M لحد 4XL" },
+    { "type": "checkbox", "id": "show_lanterns", "label": "الفوانيس", "default": true },
+    { "type": "checkbox", "id": "show_skyline", "label": "قباب ومآذن", "default": true },
+    { "type": "range", "id": "stars", "label": "عدد النجوم", "min": 40, "max": 400, "step": 20, "default": 220 },
+    { "type": "range", "id": "height", "label": "الارتفاع (% من الشاشة)", "min": 70, "max": 100, "step": 5, "default": 100 }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "رقم",
+      "settings": [
+        { "type": "text", "id": "value", "label": "الرقم", "default": "M – 4XL" },
+        { "type": "text", "id": "label", "label": "الوصف", "default": "مقاسات لكل الأجسام" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{
+    "name": "هيرو ليالي",
+    "blocks": [
+      { "type": "stat", "settings": { "value": "1,500 ج", "label": "شحن مجاني من" } },
+      { "type": "stat", "settings": { "value": "M – 4XL", "label": "مقاسات لكل الأجسام" } },
+      { "type": "stat", "settings": { "value": "Winter", "label": "كوليكشن 2026" } }
+    ]
+  }]
+}
+{% endschema %}

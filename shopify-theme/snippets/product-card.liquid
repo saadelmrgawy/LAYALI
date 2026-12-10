@@ -1,0 +1,73 @@
+{%- comment -%} Arch product card. Params: product, index, placeholder (true to render a demo card) {%- endcomment -%}
+{%- liquid
+  assign delay = index | default: 0 | modulo: 4 | times: 90
+-%}
+<article class="pcard" data-reveal style="--d: {{ delay }}ms">
+  {%- if placeholder -%}
+    <a class="pcard__media" href="{{ routes.all_products_collection_url }}">
+      <span class="pcard__arch">
+        <span class="pcard__ph">{% render 'layali-figure', look: placeholder_look %}</span>
+      </span>
+      <svg class="pcard__frame" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 138 V50 C2 22 24 2 50 2 C76 2 98 22 98 50 V138 Z"/></svg>
+    </a>
+    <div class="pcard__info">
+      <h3 class="pcard__title"><a href="{{ routes.all_products_collection_url }}">{{ placeholder_title }}</a></h3>
+      <div class="price price--sale"><span class="price__now">{{ 119900 | money }}</span><s class="price__was">{{ 159900 | money }}</s></div>
+    </div>
+  {%- else -%}
+    {%- liquid
+      assign v = product.selected_or_first_available_variant
+      assign img2 = product.media[1]
+    -%}
+    <div class="pcard__top">
+    <a class="pcard__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      <span class="pcard__arch">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', class: 'pcard__img', sizes: '(min-width: 990px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.featured_media.alt | default: product.title }}
+          {%- if img2 and settings.show_second_image -%}
+            {{ img2 | image_url: width: 900 | image_tag: loading: 'lazy', class: 'pcard__img pcard__img--alt', sizes: '(min-width: 990px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: '' }}
+          {%- endif -%}
+        {%- else -%}
+          <span class="pcard__ph">{% render 'layali-figure', look: 'cocoa' %}</span>
+        {%- endif -%}
+      </span>
+      <svg class="pcard__frame" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 138 V50 C2 22 24 2 50 2 C76 2 98 22 98 50 V138 Z"/></svg>
+      {% render 'discount-badge', product: product, class: 'pcard__badge' %}
+      {%- unless product.available -%}<span class="pcard__sold">{{ 'products.product.sold_out' | t }}</span>{%- endunless -%}
+    </a>
+    <button class="pcard__wish" type="button" data-wish="{{ product.handle }}" aria-label="{{ 'general.wishlist' | t }}">{% render 'icon', name: 'heart' %}</button>
+
+    {%- if settings.show_quick_add and product.available -%}
+      <div class="pcard__quick">
+        {%- if product.has_only_default_variant -%}
+          <button class="pcard__qbtn" type="button" data-quick-add="{{ v.id }}">{% render 'icon', name: 'bag' %}<span>{{ 'products.product.add_to_cart' | t }}</span></button>
+        {%- elsif product.options.size == 1 -%}
+          <span class="pcard__qlabel">{{ 'products.product.quick_sizes' | t }}</span>
+          <div class="pcard__sizes">
+            {%- for variant in product.variants -%}
+              <button type="button" class="pcard__size" data-quick-add="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</button>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <a class="pcard__qbtn" href="{{ product.url }}">{% render 'icon', name: 'eye' %}<span>{{ 'products.product.choose_options' | t }}</span></a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    </div>
+
+    <div class="pcard__info">
+      {%- if product.vendor != blank and settings.show_vendor -%}<p class="pcard__vendor">{{ product.vendor }}</p>{%- endif -%}
+      <h3 class="pcard__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      {% render 'price', product: product %}
+      {%- assign color_option = product.options_with_values | where: 'name', 'Color' | first -%}
+      {%- unless color_option -%}{%- assign color_option = product.options_with_values | where: 'name', 'اللون' | first -%}{%- endunless -%}
+      {%- if color_option -%}
+        <div class="pcard__swatches">
+          {%- for val in color_option.values limit: 5 -%}
+            <span class="swatch" title="{{ val }}" style="--sw: {{ val.swatch.color | default: val | handleize }}"></span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</article>

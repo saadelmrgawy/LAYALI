@@ -1,0 +1,52 @@
+<section class="cartp" data-cart-page>
+  <header class="page-hero page-hero--sm">
+    <div data-stars="80" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner"><h1 class="page-hero__title" data-intro>{{ 'cart.title' | t }}</h1></div>
+  </header>
+  <div class="wrap">
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cartp__grid" id="CartForm">
+        <div class="cartp__items">
+          {%- for item in cart.items -%}
+            <div class="citem" data-line="{{ forloop.index }}">
+              <a class="citem__img" href="{{ item.url }}">
+                {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.title | escape }}{%- endif -%}
+              </a>
+              <div class="citem__info">
+                <a class="citem__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="citem__var">{{ item.variant.title }}</p>{%- endunless -%}
+                {%- for p in item.properties -%}{%- unless p.last == blank -%}<p class="citem__var">{{ p.first }}: {{ p.last }}</p>{%- endunless -%}{%- endfor -%}
+                <div class="citem__row">
+                  <div class="qty qty--sm">
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity' | t }}">
+                  </div>
+                  <b>{{ item.final_line_price | money }}</b>
+                </div>
+                <a class="citem__remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <aside class="cartp__sum">
+          <div class="drawer__total"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></div>
+          {%- if settings.free_shipping_threshold > 0 -%}
+            {%- assign th = settings.free_shipping_threshold | times: 100 -%}
+            {%- if cart.total_price >= th -%}<p class="cartp__ship is-done">{{ 'cart.free_shipping_done' | t }}</p>
+            {%- else -%}{%- assign left = th | minus: cart.total_price | money -%}<p class="cartp__ship">{{ 'cart.free_shipping_left' | t | replace: '[amount]', left }}</p>{%- endif -%}
+          {%- endif -%}
+          <label class="cartp__note-l" for="CartNote">{{ 'cart.note' | t }}</label>
+          <textarea id="CartNote" name="note" class="cartp__note">{{ cart.note }}</textarea>
+          <p class="drawer__note">{{ 'cart.taxes_note' | t }}</p>
+          <button class="btn btn--line btn--block" type="submit" name="update">{{ 'cart.update' | t }}</button>
+          <button class="btn btn--gold btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+          {%- if additional_checkout_buttons -%}<div class="cartp__dyn">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="empty">{% render 'art-lantern', class: 'empty__lantern' %}<p>{{ 'cart.empty' | t }}</p><a class="btn btn--gold" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "صفحة السلة", "settings": [] }
+{% endschema %}

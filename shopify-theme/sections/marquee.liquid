@@ -1,0 +1,32 @@
+<div class="marq marq--{{ section.settings.style }}" style="--speed: {{ section.settings.speed }}s">
+  <div class="marq__track" aria-hidden="true">
+    {%- for i in (1..2) -%}
+      <div class="marq__group">
+        {%- for block in section.blocks -%}
+          <span class="marq__item">{{ block.settings.text }}</span>{% render 'art-star', class: 'marq__star' %}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <p class="visually-hidden">{% for block in section.blocks %}{{ block.settings.text }}{% unless forloop.last %}، {% endunless %}{% endfor %}</p>
+</div>
+{% schema %}
+{
+  "name": "شريط متحرك",
+  "settings": [
+    { "type": "select", "id": "style", "label": "الشكل", "options": [{ "value": "cream", "label": "كريمي" }, { "value": "night", "label": "ليلي" }, { "value": "gold", "label": "دهبي" }], "default": "cream" },
+    { "type": "range", "id": "speed", "label": "السرعة (ثواني)", "min": 10, "max": 80, "step": 5, "default": 30 }
+  ],
+  "blocks": [{ "type": "item", "name": "كلمة", "settings": [{ "type": "text", "id": "text", "label": "النص", "default": "عبايات" }] }],
+  "presets": [{
+    "name": "شريط متحرك",
+    "blocks": [
+      { "type": "item", "settings": { "text": "عبايات" } },
+      { "type": "item", "settings": { "text": "فساتين سواريه" } },
+      { "type": "item", "settings": { "text": "أطقم خروج" } },
+      { "type": "item", "settings": { "text": "عبايات عمرة" } },
+      { "type": "item", "settings": { "text": "صناعة مصرية" } }
+    ]
+  }]
+}
+{% endschema %}

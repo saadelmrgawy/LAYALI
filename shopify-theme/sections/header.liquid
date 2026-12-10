@@ -1,0 +1,104 @@
+{%- liquid
+  assign menu = section.settings.menu | default: linklists['main-menu']
+  assign is_home = false
+  if template.name == 'index' and section.settings.transparent_home
+    assign is_home = true
+  endif
+-%}
+<header class="hdr{% if is_home %} hdr--over{% endif %}" id="Header" data-header>
+  <div class="hdr__inner">
+    <button class="icon-btn hdr__burger" type="button" data-open-menu aria-label="{{ 'general.menu' | t }}" aria-controls="MobileMenu" aria-expanded="false">{% render 'icon', name: 'menu' %}</button>
+
+    <a class="hdr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 400 | image_tag: class: 'hdr__logo-img hdr__logo-img--dark', alt: shop.name, loading: 'eager' }}
+        {%- if settings.logo_light != blank -%}
+          {{ settings.logo_light | image_url: width: 400 | image_tag: class: 'hdr__logo-img hdr__logo-img--light', alt: shop.name, loading: 'eager' }}
+        {%- endif -%}
+      {%- else -%}
+        {% render 'logo-layali', tagline: false %}
+      {%- endif -%}
+    </a>
+
+    <nav class="hdr__nav" aria-label="{{ 'general.menu' | t }}">
+      <ul>
+        {%- if section.blocks.size > 0 -%}
+          <li class="has-mega">
+            <button class="hdr__mega-btn" type="button" aria-expanded="false" aria-controls="MegaMenu"><span>{{ section.settings.categories_label }}</span>{% render 'icon', name: 'chevron' %}</button>
+            <div class="mega" id="MegaMenu">
+              <div class="mega__row">
+                {%- for block in section.blocks -%}
+                  <div class="mega__cell" {{ block.shopify_attributes }}>{% render 'mood-portal', collection: block.settings.collection, title: block.settings.title, mood: block.settings.mood, index: forloop.index0, portal_size: 'sm' %}</div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </li>
+        {%- endif -%}
+        {%- for link in menu.links -%}
+          <li class="{% if link.links.size > 0 %}has-sub{% endif %}">
+            <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span></a>
+            {%- if link.links.size > 0 -%}
+              <div class="hdr__sub">
+                {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title }}</a>{%- endfor -%}
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="hdr__icons">
+      <button class="icon-btn" type="button" data-open-search aria-label="{{ 'search.submit' | t }}">{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn hdr__acc" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a class="icon-btn hdr__cart" href="{{ routes.cart_url }}" data-open-cart aria-label="{{ 'cart.title' | t }}">
+        {% render 'icon', name: 'bag' %}<span class="hdr__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="MobileMenu" aria-hidden="true">
+  <div class="mmenu__pattern" aria-hidden="true"></div>
+  <button class="icon-btn mmenu__close" type="button" data-close-menu aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  <div class="mmenu__arch">
+    {% render 'art-moon', class: 'mmenu__moon' %}
+    {%- if section.blocks.size > 0 -%}
+      <p class="mmenu__label">{{ section.settings.categories_label }}</p>
+      <div class="mmenu__cats">
+        {%- for block in section.blocks -%}
+          {% render 'mood-portal', collection: block.settings.collection, title: block.settings.title, mood: block.settings.mood, index: forloop.index0, portal_size: 'sm' %}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    <nav class="mmenu__nav">
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}" style="--i: {{ forloop.index0 }}">{{ link.title }}</a>
+        {%- for child in link.links -%}<a class="mmenu__child" href="{{ child.url }}" style="--i: {{ forloop.index0 }}">{{ child.title }}</a>{%- endfor -%}
+      {%- endfor -%}
+    </nav>
+    {% render 'social-links', class: 'mmenu__social' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "الهيدر",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "القائمة", "default": "main-menu" },
+    { "type": "checkbox", "id": "transparent_home", "label": "هيدر شفاف فوق الصفحة الرئيسية", "default": true },
+    { "type": "text", "id": "categories_label", "label": "اسم زرار الأقسام", "default": "الأقسام" }
+  ],
+  "blocks": [{ "type": "category", "name": "قسم", "settings": [
+    { "type": "collection", "id": "collection", "label": "الكوليكشن" },
+    { "type": "text", "id": "title", "label": "الاسم" },
+    { "type": "select", "id": "mood", "label": "الهوية", "options": [
+      { "value": "auto", "label": "تلقائي" }, { "value": "abaya", "label": "عبايات" }, { "value": "umrah", "label": "عمرة" },
+      { "value": "sets", "label": "أطقم" }, { "value": "soiree", "label": "سواريه" }, { "value": "winter", "label": "شتوي" }
+    ], "default": "auto" }
+  ] }],
+  "max_blocks": 8
+}
+{% endschema %}

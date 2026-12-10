@@ -1,0 +1,106 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_night }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- endif -%}
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+    {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+  {% render 'meta-tags' %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Tajawal:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Tajawal:wght@400;500;700&display=swap"></noscript>
+
+  {% render 'css-variables' %}
+  {{ 'layali.css' | asset_url | stylesheet_tag }}
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    window.Layali = {
+      routes: {
+        root: {{ routes.root_url | json }},
+        cart: {{ routes.cart_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }},
+        search: {{ routes.search_url | json }},
+        predictive: {{ routes.predictive_search_url | json }}
+      },
+      moneyFormat: {{ shop.money_format | json }},
+      freeShipping: {{ settings.free_shipping_threshold | default: 0 | times: 100 | json }},
+      cartType: {{ settings.cart_type | json }},
+      strings: {
+        add: {{ 'products.product.add_to_cart' | t | json }},
+        adding: {{ 'products.product.adding' | t | json }},
+        added: {{ 'products.product.added' | t | json }},
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        empty: {{ 'cart.empty' | t | json }},
+        remove: {{ 'cart.remove' | t | json }},
+        freeLeft: {{ 'cart.free_shipping_left' | t | json }},
+        freeDone: {{ 'cart.free_shipping_done' | t | json }},
+        wishAdded: {{ 'general.wishlist_added' | t | json }},
+        wishRemoved: {{ 'general.wishlist_removed' | t | json }}
+      }
+    };
+  </script>
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name }}{% if settings.enable_cursor %} has-cursor{% endif %}">
+  {% render 'svg-defs' %}
+  <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {%- if settings.enable_preloader and template.name != 'cart' -%}
+    {%- if settings.preloader_scope == 'all' or template.name == 'index' -%}
+    {% render 'preloader' %}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if settings.enable_vine -%}
+    <div class="vine" id="Vine" aria-hidden="true">
+      <svg class="vine__svg" preserveAspectRatio="none"><path class="vine__track"/><path class="vine__path"/></svg>
+      <div class="vine__leaves"></div>
+      <span class="vine__firefly"></span>
+    </div>
+  {%- endif -%}
+
+  {%- if settings.enable_cursor -%}
+    <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  {%- endif -%}
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% render 'cart-drawer' %}
+  {% render 'search-overlay' %}
+  <div class="toast" id="Toast" role="status" aria-live="polite"></div>
+
+  {%- if settings.whatsapp_number != blank -%}
+    <a class="fab" href="https://wa.me/{{ settings.whatsapp_number | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener" aria-label="{{ 'general.whatsapp' | t }}">
+      {% render 'icon', name: 'whatsapp' %}<span>{{ 'general.whatsapp_short' | t }}</span>
+    </a>
+  {%- endif -%}
+
+  <script src="{{ 'layali.js' | asset_url }}" defer></script>
+</body>
+</html>

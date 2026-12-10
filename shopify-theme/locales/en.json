@@ -1,0 +1,149 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "404_title": "This page isn't here tonight",
+    "404_text": "The link may have changed. Head back to the collection.",
+    "back_to_top": "Back to top",
+    "cancel": "Cancel",
+    "close": "Close",
+    "home": "Home",
+    "illustration": "Illustration of a woman in a Layali abaya and hijab",
+    "menu": "Menu",
+    "next": "Next",
+    "previous": "Previous",
+    "page": "Page {{ page }}",
+    "play": "Play",
+    "rights": "All rights reserved",
+    "scroll": "Scroll",
+    "whatsapp": "Chat on WhatsApp",
+    "whatsapp_short": "Chat",
+    "wishlist": "Wishlist",
+    "wishlist_added": "Added to wishlist",
+    "wishlist_removed": "Removed from wishlist"
+  },
+  "cart": {
+    "checkout": "Check out",
+    "continue": "Continue shopping",
+    "empty": "Your bag is empty",
+    "free_shipping_done": "You've unlocked free shipping!",
+    "free_shipping_left": "[amount] away from free shipping",
+    "note": "Order note",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "taxes_note": "Shipping calculated at checkout",
+    "title": "Your bag",
+    "update": "Update",
+    "view": "View bag"
+  },
+  "collections": {
+    "apply": "Apply",
+    "clear": "Clear",
+    "count": {
+      "one": "1 product",
+      "other": "{{ count }} products"
+    },
+    "empty": "No products match these filters",
+    "filter": "Filter",
+    "sort": "Sort",
+    "view_all": "View all",
+    "discover": "Discover"
+  },
+  "contact": {
+    "email": "Email",
+    "message": "Message",
+    "name": "Name",
+    "phone": "Phone",
+    "send": "Send",
+    "success": "Thanks, we'll get back to you soon."
+  },
+  "customer": {
+    "account": "Account",
+    "activate": "Activate account",
+    "add_address": "Add address",
+    "address1": "Address",
+    "addresses": "Addresses",
+    "city": "City",
+    "country": "Country",
+    "create": "Create account",
+    "date": "Date",
+    "default": "Default address",
+    "edit": "Edit",
+    "first_name": "First name",
+    "forgot": "Forgot password?",
+    "guest": "Continue as guest",
+    "hello": "Hello {{ name }}",
+    "last_name": "Last name",
+    "login": "Log in",
+    "logout": "Log out",
+    "no_orders": "No orders yet",
+    "order": "Order",
+    "orders": "Orders",
+    "product": "Product",
+    "recover": "Reset password",
+    "recover_sent": "We've sent you a reset email",
+    "reset": "New password",
+    "save": "Save",
+    "shipping": "Shipping address",
+    "sign_in": "Sign in",
+    "status": "Status",
+    "total": "Total"
+  },
+  "gift_card": {
+    "expired": "This gift card has expired",
+    "initial": "Initial value",
+    "title": "Layali gift card"
+  },
+  "newsletter": {
+    "button": "Subscribe",
+    "label": "Your email",
+    "success": "Thanks for subscribing!"
+  },
+  "password": {
+    "confirm": "Confirm password",
+    "enter": "Enter",
+    "label": "Password",
+    "owner": "Store owner?"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "added": "Added ✦",
+      "adding": "Adding…",
+      "choose_options": "Choose size",
+      "description": "Description",
+      "media": "Image {{ n }}",
+      "quantity": "Quantity",
+      "quick_sizes": "Quick add",
+      "size_guide": "Size guide",
+      "sold_out": "Sold out",
+      "taxes_included": "Tax included",
+      "unavailable": "Unavailable"
+    }
+  },
+  "search": {
+    "count": {
+      "one": "1 result for \"{{ terms }}\"",
+      "other": "{{ count }} results for \"{{ terms }}\""
+    },
+    "none": "Nothing found",
+    "placeholder": "What are you looking for?",
+    "prompt": "Search Layali",
+    "submit": "Search",
+    "title": "Search"
+  },
+  "sizes": {
+    "bust": "Bust",
+    "fits": "Fits",
+    "length": "Length"
+  },
+  "moods": {
+    "abaya": "Warm, elegant nights",
+    "umrah": "Calm and comfort in every step",
+    "sets": "Ready-made coordinates",
+    "soiree": "A glow for your evening",
+    "winter": "Warmth with style",
+    "title": "Categories"
+  }
+}

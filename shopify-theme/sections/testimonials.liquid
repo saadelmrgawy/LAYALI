@@ -1,0 +1,40 @@
+<section class="section reviews" data-slider>
+  <div class="reviews__pattern" aria-hidden="true"></div>
+  <div class="wrap">
+    {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title %}
+    <div class="reviews__track" data-slider-track>
+      {%- for block in section.blocks -%}
+        <figure class="review" {{ block.shopify_attributes }}>
+          <span class="review__quote" aria-hidden="true">«</span>
+          <div class="review__stars" aria-label="{{ block.settings.rating }}/5">
+            {%- for i in (1..5) -%}<span class="{% if i > block.settings.rating %}off{% endif %}">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
+          </div>
+          <blockquote>{{ block.settings.text }}</blockquote>
+          <figcaption><b>{{ block.settings.name }}</b><span>{{ block.settings.city }}</span></figcaption>
+          <span class="review__seal" aria-hidden="true">{% render 'art-star' %}</span>
+        </figure>
+      {%- endfor -%}
+    </div>
+    <div class="reviews__nav">
+      <button class="icon-btn" type="button" data-slider-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow' %}</button>
+      <div class="reviews__dots" data-slider-dots></div>
+      <button class="icon-btn" type="button" data-slider-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "آراء العميلات",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Reviews" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "كلام عميلاتنا" }
+  ],
+  "blocks": [{ "type": "review", "name": "رأي", "settings": [
+    { "type": "textarea", "id": "text", "label": "الرأي", "default": "اكتبي هنا رأي حقيقي من عميلة (انسخيه من صفحتك أو من الريفيوهات)." },
+    { "type": "text", "id": "name", "label": "الاسم", "default": "اسم العميلة" },
+    { "type": "text", "id": "city", "label": "المدينة", "default": "المدينة" },
+    { "type": "range", "id": "rating", "label": "التقييم", "min": 1, "max": 5, "step": 1, "default": 5 }
+  ] }],
+  "presets": [{ "name": "آراء العميلات", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+<section class="nf">
+  <div data-stars="160" data-shooting aria-hidden="true"></div>
+  {% render 'art-moon', class: 'nf__moon' %}
+  <div class="nf__inner">
+    <p class="nf__code">404</p>
+    <h1 class="nf__title">{{ 'general.404_title' | t }}</h1>
+    <p>{{ 'general.404_text' | t }}</p>
+    <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+  </div>
+  {% render 'art-skyline', class: 'nf__city' %}
+</section>
+{% schema %}
+{ "name": "صفحة 404", "settings": [] }
+{% endschema %}

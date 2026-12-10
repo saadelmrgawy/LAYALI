@@ -1,0 +1,21 @@
+{%- comment -%} Fanous (Ramadan lantern). Params: class, style {%- endcomment -%}
+<svg class="lantern {{ class }}" style="{{ style }}" viewBox="0 0 90 260" aria-hidden="true">
+  <line x1="45" y1="0" x2="45" y2="62" stroke="#c9a063" stroke-width="1.4"/>
+  <circle class="lantern__glow" cx="45" cy="150" r="78" fill="url(#lnGlow)"/>
+  <circle cx="45" cy="66" r="5" fill="none" stroke="url(#lnGold)" stroke-width="2.4"/>
+  <path d="M45 70 L52 84 H38 Z" fill="url(#lnGold)"/>
+  <path d="M24 104 C24 90 34 82 45 82 C56 82 66 90 66 104 Z" fill="url(#lnGold)"/>
+  <rect x="18" y="104" width="54" height="8" rx="2" fill="url(#lnGold)"/>
+  <path class="lantern__glass" d="M22 112 H68 L64 186 H26 Z" fill="url(#lnGlass)"/>
+  <g fill="none" stroke="#5d3013" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M22 112 H68 L64 186 H26 Z"/>
+    <path d="M37 112 L35 186 M53 112 L55 186"/>
+    <path d="M26 140 C26 124 32 118 37 118 M68 140 C68 124 62 118 53 118"/>
+    <path d="M38 150 C38 132 45 124 45 124 C45 124 52 132 52 150"/>
+  </g>
+  <g fill="#5d3013" opacity=".55"><circle cx="30" cy="166" r="2.6"/><circle cx="45" cy="170" r="2.6"/><circle cx="60" cy="166" r="2.6"/></g>
+  <rect x="20" y="186" width="50" height="9" rx="2" fill="url(#lnGold)"/>
+  <path d="M28 195 H62 L52 214 H38 Z" fill="url(#lnGold)"/>
+  <path d="M45 214 L49 226 L45 240 L41 226 Z" fill="url(#lnGold)"/>
+  <circle cx="45" cy="246" r="3.4" fill="#c9a063"/>
+</svg>

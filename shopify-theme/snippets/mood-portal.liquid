@@ -1,0 +1,49 @@
+{%- comment -%}
+  A category "portal": each collection gets its own world (palette, scene, particles, character, frame).
+  Params: collection, title, mood (auto|abaya|umrah|sets|soiree|winter), image, index, portal_size ('lg' | 'sm')
+{%- endcomment -%}
+{%- capture m -%}{% render 'mood-detect', collection: collection, mood: mood %}{%- endcapture -%}
+{%- assign m = m | strip -%}
+{%- if collection == blank and mood != blank and mood != 'auto' -%}{%- assign m = mood -%}{%- endif -%}
+{%- liquid
+  case m
+    when 'umrah'
+      assign look = 'ivory'
+      assign tag = 'moods.umrah' | t
+      assign fallback = 'عمرة'
+    when 'sets'
+      assign look = 'olive'
+      assign tag = 'moods.sets' | t
+      assign fallback = 'أطقم'
+    when 'soiree'
+      assign look = 'wine'
+      assign tag = 'moods.soiree' | t
+      assign fallback = 'سواريه'
+    when 'winter'
+      assign look = 'camel'
+      assign tag = 'moods.winter' | t
+      assign fallback = 'شتوي'
+    else
+      assign look = 'cocoa'
+      assign tag = 'moods.abaya' | t
+      assign fallback = 'عبايات'
+  endcase
+  assign name = title | default: collection.title | default: fallback
+-%}
+<a class="portal portal--{{ portal_size | default: 'lg' }} mood mood-{{ m }}" href="{{ collection.url | default: routes.collections_url }}" style="--d: {{ index | default: 0 | times: 90 }}ms" data-reveal>
+  <span class="portal__frame">
+    <span class="portal__bg"></span>
+    {%- if portal_size != 'sm' -%}{%- if m == 'abaya' or m == 'soiree' or m == 'winter' -%}<span class="portal__sky" data-stars="40"></span>{%- endif -%}{%- endif -%}
+    {%- if portal_size != 'sm' -%}{% render 'mood-fx', mood: m %}{%- endif -%}
+    <span class="portal__scene">{% render 'mood-art', mood: m, kind: 'scene' %}</span>
+    {%- if image != blank -%}
+      <span class="portal__img">{{ image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 70vw', widths: '350, 500, 700', alt: name | escape }}</span>
+    {%- elsif portal_size != 'sm' -%}
+      <span class="portal__fig">{% render 'layali-figure', look: look %}</span>
+    {%- endif -%}
+  </span>
+  <span class="portal__emblem">{% render 'mood-art', mood: m, kind: 'icon' %}</span>
+  <span class="portal__name">{{ name }}</span>
+  <span class="portal__tag">{{ tag }}</span>
+  <span class="portal__go">{{ 'collections.discover' | t }} {% render 'icon', name: 'arrow' %}</span>
+</a>

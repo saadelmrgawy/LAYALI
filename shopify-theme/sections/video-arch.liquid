@@ -1,0 +1,38 @@
+<section class="section vid">
+  <div class="wrap vid__grid">
+    <div class="vid__copy">
+      {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text, align: 'start' %}
+      {%- if section.settings.btn_label != blank -%}
+        <a class="btn btn--gold" data-magnetic href="{{ section.settings.btn_link | default: routes.all_products_collection_url }}"><span>{{ section.settings.btn_label }}</span></a>
+      {%- endif -%}
+    </div>
+    <div class="vid__frame" data-reveal>
+      <div class="vid__arch">
+        {%- if section.settings.video != blank -%}
+          {{ section.settings.video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1200x', class: 'vid__media' }}
+        {%- elsif section.settings.video_url != blank -%}
+          <video class="vid__media" src="{{ section.settings.video_url }}" muted loop playsinline preload="metadata"></video>
+        {%- else -%}
+          <div class="vid__ph"><div data-stars="70"></div>{% render 'layali-figure', look: 'olive', class: 'vid__fig', depth: true %}</div>
+        {%- endif -%}
+      </div>
+      <svg class="vid__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/></svg>
+      <button class="vid__btn" type="button" data-video-toggle aria-label="{{ 'general.play' | t }}">{% render 'icon', name: 'play' %}</button>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "فيديو في قوس",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Layali in motion" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "شوفي الخامة وهي بتتحرك" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>كل قطعة ليها حركة. الفيديو بيشتغل لوحده أول ما توصليله.</p>" },
+    { "type": "video", "id": "video", "label": "فيديو من شوبيفاي" },
+    { "type": "url", "id": "video_url", "label": "أو رابط ملف فيديو mp4" },
+    { "type": "text", "id": "btn_label", "label": "زرار", "default": "تسوقي اللوك" },
+    { "type": "url", "id": "btn_link", "label": "رابط" }
+  ],
+  "presets": [{ "name": "فيديو في قوس" }]
+}
+{% endschema %}

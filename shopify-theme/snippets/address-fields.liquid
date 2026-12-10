@@ -1,0 +1,7 @@
+<div class="field"><label>{{ 'customer.first_name' | t }}</label><input type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+<div class="field"><label>{{ 'customer.last_name' | t }}</label><input type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+<div class="field"><label>{{ 'customer.address1' | t }}</label><input type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+<div class="field"><label>{{ 'customer.city' | t }}</label><input type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+<div class="field"><label>{{ 'customer.country' | t }}</label><select name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select></div>
+<div class="field"><label>{{ 'contact.phone' | t }}</label><input type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+<label class="check"><input type="checkbox" name="address[default]" value="1"{% if address == customer.default_address %} checked{% endif %}> {{ 'customer.default' | t }}</label>

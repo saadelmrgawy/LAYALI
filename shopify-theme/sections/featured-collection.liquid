@@ -1,0 +1,48 @@
+{%- liquid
+  assign coll = section.settings.collection
+  assign limit = section.settings.limit
+-%}
+{%- capture mood -%}{% render 'mood-detect', collection: coll, mood: section.settings.mood %}{%- endcapture -%}
+<section class="section fcoll fcoll--{{ section.settings.bg }} mood-cards mood-{{ mood | strip }}" id="fc-{{ section.id }}">
+  <div class="fcoll__pattern" aria-hidden="true"></div>
+  <div class="wrap">
+    {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
+    <div class="grid grid--{{ section.settings.columns }}">
+      {%- if coll != blank and coll.products_count > 0 -%}
+        {%- for product in coll.products limit: limit -%}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign looks = 'cocoa,night,olive,cocoa,night,olive,cocoa,night' | split: ',' -%}
+        {%- assign names = 'عباية بحزام وسكارف صوف,عباية كاب,طقم بيسك قطعتين,عباية عمرة,فستان سواريه مطرز,عباية كلوش,طقم شتوي,عباية كتان' | split: ',' -%}
+        {%- for i in (1..limit) -%}
+          {%- assign k = forloop.index0 | modulo: 8 -%}
+          {% render 'product-card', placeholder: true, placeholder_look: looks[k], placeholder_title: names[k], index: forloop.index0 %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.show_all and coll != blank -%}
+      <div class="fcoll__more" data-reveal><a class="btn btn--line" data-magnetic href="{{ coll.url }}"><span>{{ 'collections.view_all' | t }}</span>{% render 'icon', name: 'arrow' %}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "كوليكشن مميز",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Winter Collection" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "كوليكشن الشتاء" },
+    { "type": "richtext", "id": "text", "label": "وصف" },
+    { "type": "collection", "id": "collection", "label": "الكوليكشن" },
+    { "type": "select", "id": "mood", "label": "شكل الكروت (هوية)", "options": [
+      { "value": "auto", "label": "تلقائي من الكوليكشن" }, { "value": "abaya", "label": "عبايات" }, { "value": "umrah", "label": "عمرة" },
+      { "value": "sets", "label": "أطقم" }, { "value": "soiree", "label": "سواريه" }, { "value": "winter", "label": "شتوي" }
+    ], "default": "auto" },
+    { "type": "range", "id": "limit", "label": "عدد المنتجات", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "select", "id": "columns", "label": "الأعمدة على الكمبيوتر", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "4" },
+    { "type": "select", "id": "bg", "label": "الخلفية", "options": [{ "value": "cream", "label": "كريمي" }, { "value": "sand", "label": "رملي" }, { "value": "night", "label": "ليلي" }], "default": "cream" },
+    { "type": "checkbox", "id": "show_all", "label": "زرار عرض الكل", "default": true }
+  ],
+  "presets": [{ "name": "كوليكشن مميز" }]
+}
+{% endschema %}

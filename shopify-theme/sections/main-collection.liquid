@@ -1,0 +1,101 @@
+{%- paginate collection.products by section.settings.per_page -%}
+{%- capture mood -%}{% render 'mood-detect', collection: collection, mood: section.settings.mood %}{%- endcapture -%}
+{%- assign mood = mood | strip -%}
+{%- capture tagline -%}{%- case mood -%}{%- when 'umrah' -%}{{ 'moods.umrah' | t }}{%- when 'sets' -%}{{ 'moods.sets' | t }}{%- when 'soiree' -%}{{ 'moods.soiree' | t }}{%- when 'winter' -%}{{ 'moods.winter' | t }}{%- else -%}{{ 'moods.abaya' | t }}{%- endcase -%}{%- endcapture -%}
+<section class="coll mood mood-cards mood-{{ mood }}" data-collection>
+  <header class="mhero">
+    <div class="mhero__bg" aria-hidden="true"></div>
+    {%- if mood == 'abaya' or mood == 'soiree' or mood == 'winter' -%}<div data-stars="90" aria-hidden="true"></div>{%- endif -%}
+    {% render 'mood-fx', mood: mood %}
+    {%- if section.settings.show_image and collection.image -%}
+      <div class="mhero__img">{{ collection.image | image_url: width: 1800 | image_tag: loading: 'eager', alt: collection.title | escape }}</div>
+    {%- endif -%}
+    <div class="wrap mhero__inner">
+      <nav class="crumbs" data-intro><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>{% render 'art-star' %}<span>{{ collection.title }}</span></nav>
+      <span class="mhero__emblem" data-intro style="--d: .1s">{% render 'mood-art', mood: mood, kind: 'icon' %}</span>
+      <h1 class="mhero__title" data-intro style="--d: .2s">{{ collection.title }}</h1>
+      <p class="mhero__tag" data-intro style="--d: .3s">{{ tagline }}</p>
+      {%- if collection.description != blank -%}<div class="mhero__text rte" data-intro style="--d: .4s">{{ collection.description }}</div>{%- endif -%}
+      <p class="mhero__count" data-intro style="--d: .5s">{{ 'collections.count' | t: count: collection.products_count }}</p>
+    </div>
+    <div class="mhero__scene">{% render 'mood-art', mood: mood, kind: 'scene', fit: 'meet' %}</div>
+  </header>
+
+  <div class="wrap">
+    <div class="coll__bar">
+      {%- if section.settings.enable_filters and collection.filters.size > 0 -%}
+        <button class="btn btn--line btn--sm" type="button" data-open-filters>{% render 'icon', name: 'filter' %}<span>{{ 'collections.filter' | t }}</span></button>
+      {%- endif -%}
+      <form class="coll__sort" data-sort-form>
+        <label for="SortBy">{{ 'collections.sort' | t }}</label>
+        {%- assign sort_now = collection.sort_by | default: collection.default_sort_by -%}
+        <select id="SortBy" name="sort_by" data-sort>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == sort_now %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </form>
+    </div>
+
+    {%- if section.settings.enable_filters and collection.filters.size > 0 -%}
+      <div class="drawer drawer--filters" id="FilterDrawer" aria-hidden="true">
+        <div class="drawer__scrim" data-close-drawer></div>
+        <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'collections.filter' | t }}">
+          <header class="drawer__head"><h2>{{ 'collections.filter' | t }}</h2><button class="icon-btn" type="button" data-close-drawer aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></header>
+          <form class="filters drawer__body" action="{{ collection.url }}">
+            {%- for filter in collection.filters -%}
+              <details class="filters__group" open>
+                <summary>{{ filter.label }}</summary>
+                {%- case filter.type -%}
+                  {%- when 'list', 'boolean' -%}
+                    {%- for value in filter.values -%}
+                      <label class="filters__val{% if value.count == 0 and value.active == false %} is-off{% endif %}">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                        <span>{{ value.label }}</span><small>{{ value.count }}</small>
+                      </label>
+                    {%- endfor -%}
+                  {%- when 'price_range' -%}
+                    <div class="filters__price">
+                      <input type="number" name="{{ filter.min_value.param_name }}" placeholder="0" value="{{ filter.min_value.value | money_without_currency | remove: ',' }}" min="0">
+                      <span>—</span>
+                      <input type="number" name="{{ filter.max_value.param_name }}" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" value="{{ filter.max_value.value | money_without_currency | remove: ',' }}" min="0">
+                    </div>
+                {%- endcase -%}
+              </details>
+            {%- endfor -%}
+            <input type="hidden" name="sort_by" value="{{ collection.sort_by }}">
+            <div class="filters__actions">
+              <a class="btn btn--line" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">{{ 'collections.clear' | t }}</a>
+              <button class="btn btn--gold" type="submit">{{ 'collections.apply' | t }}</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    {%- endif -%}
+
+    <div class="grid grid--{{ section.settings.columns }}">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product, index: forloop.index0 %}
+      {%- else -%}
+        <div class="empty">{% render 'art-lantern', class: 'empty__lantern' %}<p>{{ 'collections.empty' | t }}</p><a class="btn btn--gold" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a></div>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "صفحة الكوليكشن",
+  "settings": [
+    { "type": "select", "id": "mood", "label": "هوية الكوليكشن", "info": "تلقائي: بيختار الهوية من اسم الكوليكشن (عمرة، أطقم، سواريه، شتوي، وغير كده عبايات)", "options": [
+      { "value": "auto", "label": "تلقائي" }, { "value": "abaya", "label": "عبايات (ليالي دافية)" }, { "value": "umrah", "label": "عمرة (سكينة)" },
+      { "value": "sets", "label": "أطقم (إيقاع)" }, { "value": "soiree", "label": "سواريه (سهرة)" }, { "value": "winter", "label": "شتوي (دفا)" }
+    ], "default": "auto" },
+    { "type": "range", "id": "per_page", "label": "منتجات في الصفحة", "min": 8, "max": 48, "step": 4, "default": 16 },
+    { "type": "select", "id": "columns", "label": "الأعمدة", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "4" },
+    { "type": "checkbox", "id": "enable_filters", "label": "الفلاتر", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "صورة الكوليكشن في الخلفية", "default": true }
+  ]
+}
+{% endschema %}

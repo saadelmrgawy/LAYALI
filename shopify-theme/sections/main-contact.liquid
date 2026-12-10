@@ -1,0 +1,21 @@
+<section class="pagep">
+  <header class="page-hero page-hero--sm">
+    <div data-stars="80" aria-hidden="true"></div>
+    <div class="wrap page-hero__inner"><h1 class="page-hero__title" data-intro>{{ page.title }}</h1></div>
+  </header>
+  <div class="wrap wrap--narrow">
+    {%- if page.content != blank -%}<div class="rte pagep__body">{{ page.content }}</div>{%- endif -%}
+    {%- form 'contact', class: 'form-card', id: 'ContactForm' -%}
+      {%- if form.posted_successfully? -%}<p class="form-ok">{% render 'icon', name: 'check' %} {{ 'contact.success' | t }}</p>{%- endif -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="c-name">{{ 'contact.name' | t }}</label><input id="c-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
+      <div class="field"><label for="c-email">{{ 'contact.email' | t }}</label><input id="c-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
+      <div class="field"><label for="c-phone">{{ 'contact.phone' | t }}</label><input id="c-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+      <div class="field"><label for="c-body">{{ 'contact.message' | t }}</label><textarea id="c-body" name="contact[body]" rows="5">{{ form.body }}</textarea></div>
+      <button class="btn btn--gold btn--block" type="submit">{{ 'contact.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "نموذج التواصل", "settings": [] }
+{% endschema %}

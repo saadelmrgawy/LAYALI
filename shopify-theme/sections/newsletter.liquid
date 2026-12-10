@@ -1,0 +1,31 @@
+<section class="section news">
+  <div class="news__stars" data-stars="120" data-shooting aria-hidden="true"></div>
+  {% render 'art-moon', class: 'news__moon' %}
+  <div class="wrap news__inner">
+    {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
+    {%- form 'customer', class: 'news__form', id: 'news-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="news__ok">{% render 'icon', name: 'check' %} {{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <div class="news__field">
+          <label class="visually-hidden" for="NewsEmail-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+          <input id="NewsEmail-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.label' | t }}">
+          <button class="btn btn--gold" type="submit"><span>{{ 'newsletter.button' | t }}</span></button>
+        </div>
+        {%- if form.errors -%}<p class="news__err">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "النشرة البريدية",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Newsletter" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "خليكي أول واحدة تعرف" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>الكوليكشنز الجديدة والعروض بتوصلك قبل أي حد.</p>" }
+  ],
+  "presets": [{ "name": "النشرة البريدية" }]
+}
+{% endschema %}

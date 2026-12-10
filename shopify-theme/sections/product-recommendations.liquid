@@ -1,0 +1,20 @@
+<section class="section recs" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+  <div class="wrap">
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title %}
+      <div class="grid grid--4">
+        {%- for product in recommendations.products -%}{% render 'product-card', product: product, index: forloop.index0 %}{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "منتجات مشابهة",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "You may also love" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "هيعجبوكي كمان" },
+    { "type": "range", "id": "limit", "label": "العدد", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

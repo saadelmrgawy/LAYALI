@@ -1,0 +1,58 @@
+<footer class="ftr">
+  <div class="ftr__arches" aria-hidden="true"></div>
+  <div class="ftr__lattice" aria-hidden="true"></div>
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {%- if settings.logo_light != blank -%}
+          {{ settings.logo_light | image_url: width: 400 | image_tag: alt: shop.name, loading: 'lazy' }}
+        {%- else -%}
+          {% render 'logo-layali' %}
+        {%- endif -%}
+      </a>
+      <p class="ftr__about">{{ section.settings.about }}</p>
+      {% render 'social-links', class: 'ftr__social' %}
+    </div>
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'menu' -%}
+          <nav class="ftr__col" {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title | default: block.settings.menu.title }}</h3>
+            {%- for link in block.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+          </nav>
+        {%- when 'text' -%}
+          <div class="ftr__col" {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title }}</h3>
+            <div class="rte">{{ block.settings.text }}</div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+  <div class="wrap ftr__base">
+    <p>&copy; {{ 'now' | date: '%Y' }} <a href="{{ routes.root_url }}">{{ shop.name }}</a> — {{ 'general.rights' | t }}</p>
+    {%- if section.settings.show_payments and shop.enabled_payment_types.size > 0 -%}
+      <ul class="ftr__pay">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+    <a class="ftr__top" href="#MainContent">{{ 'general.back_to_top' | t }} {% render 'art-star' %}</a>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "الفوتر",
+  "settings": [
+    { "type": "textarea", "id": "about", "label": "عن ليالي", "default": "ليالي: أزياء محتشمة للمحجبات. عبايات وفساتين وأطقم بمقاسات من M لحد 4XL." },
+    { "type": "checkbox", "id": "show_payments", "label": "أيقونات الدفع", "default": true }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "قائمة", "settings": [
+      { "type": "text", "id": "title", "label": "العنوان" },
+      { "type": "link_list", "id": "menu", "label": "القائمة", "default": "footer" }
+    ] },
+    { "type": "text", "name": "نص", "settings": [
+      { "type": "text", "id": "title", "label": "العنوان", "default": "خدمة العملاء" },
+      { "type": "richtext", "id": "text", "label": "النص", "default": "<p>تواصلي معانا على واتساب أو إنستجرام.</p>" }
+    ] }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

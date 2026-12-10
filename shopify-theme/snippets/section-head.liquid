@@ -1,0 +1,7 @@
+{%- comment -%} Params: kicker, title, text, align, class {%- endcomment -%}
+<header class="s-head s-head--{{ align | default: 'center' }} {{ class }}">
+  {%- if kicker != blank -%}<p class="s-head__kicker" data-reveal>{{ kicker }}</p>{%- endif -%}
+  {%- if title != blank -%}<h2 class="s-head__title" data-reveal>{{ title }}</h2>{%- endif -%}
+  {% render 'ornament' %}
+  {%- if text != blank -%}<div class="s-head__text" data-reveal>{{ text }}</div>{%- endif -%}
+</header>

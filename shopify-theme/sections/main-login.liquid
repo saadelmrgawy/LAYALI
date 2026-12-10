@@ -1,0 +1,35 @@
+<section class="acct">
+  <div data-stars="90" aria-hidden="true"></div>
+  <div class="acct__card">
+    <div class="acct__logo">{% render 'logo-layali', tagline: false %}</div>
+    <div data-login>
+      <h1>{{ 'customer.login' | t }}</h1>
+      {%- form 'customer_login', class: 'form-card' -%}
+        {{ form.errors | default_errors }}
+        <div class="field"><label for="l-email">{{ 'contact.email' | t }}</label><input id="l-email" type="email" name="customer[email]" autocomplete="email" required></div>
+        {%- if form.password_needed -%}
+          <div class="field"><label for="l-pass">{{ 'password.label' | t }}</label><input id="l-pass" type="password" name="customer[password]" autocomplete="current-password"></div>
+          <button class="link-btn" type="button" data-show-recover>{{ 'customer.forgot' | t }}</button>
+        {%- endif -%}
+        <button class="btn btn--gold btn--block" type="submit">{{ 'customer.sign_in' | t }}</button>
+        <a class="acct__alt" href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a>
+      {%- endform -%}
+    </div>
+    <div data-recover hidden>
+      <h2>{{ 'customer.recover' | t }}</h2>
+      {%- form 'recover_customer_password', class: 'form-card' -%}
+        {{ form.errors | default_errors }}
+        {%- if form.posted_successfully? -%}<p class="form-ok">{{ 'customer.recover_sent' | t }}</p>{%- endif -%}
+        <div class="field"><label for="r-email">{{ 'contact.email' | t }}</label><input id="r-email" type="email" name="email" autocomplete="email" required></div>
+        <button class="btn btn--gold btn--block" type="submit">{{ 'contact.send' | t }}</button>
+        <button class="link-btn" type="button" data-show-login>{{ 'general.cancel' | t }}</button>
+      {%- endform -%}
+    </div>
+    {%- if shop.checkout.guest_login -%}
+      {%- form 'guest_login' -%}<button class="btn btn--line btn--block" type="submit">{{ 'customer.guest' | t }}</button>{%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "تسجيل الدخول", "settings": [] }
+{% endschema %}

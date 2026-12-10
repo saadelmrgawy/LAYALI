@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "t1": { "type": "trust", "settings": { "icon": "truck", "text": "شحن مجاني من 1,500 جنيه" } },
+        "t2": { "type": "trust", "settings": { "icon": "return", "text": "استبدال سهل" } },
+        "tab1": { "type": "tab", "settings": { "title": "الشحن والاستبدال", "content": "<p>اكتبي هنا تفاصيل الشحن والاستبدال.</p>" } },
+        "tab2": { "type": "tab", "settings": { "title": "العناية بالقطعة", "content": "<p>غسيل هادي على درجة حرارة منخفضة، ومكوة على حرارة متوسطة من الوش التاني.</p>" } }
+      },
+      "block_order": ["t1", "t2", "tab1", "tab2"],
+      "settings": { "show_vendor": false, "show_dynamic_checkout": true }
+    },
+    "recs": { "type": "product-recommendations", "settings": { "kicker": "You may also love", "title": "هيعجبوكي كمان", "limit": 4 } }
+  },
+  "order": ["main", "recs"]
+}

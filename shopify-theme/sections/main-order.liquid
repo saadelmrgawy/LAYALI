@@ -1,0 +1,19 @@
+<section class="acct acct--wide">
+  <div data-stars="90" aria-hidden="true"></div>
+  <div class="acct__card">
+    <p><a href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a></p>
+    <h1>{{ 'customer.order' | t }} {{ order.name }}</h1>
+    <p>{{ order.created_at | time_tag: format: 'date_at_time' }}</p>
+    <table class="tbl">
+      <thead><tr><th>{{ 'customer.product' | t }}</th><th>{{ 'products.product.quantity' | t }}</th><th>{{ 'cart.subtotal' | t }}</th></tr></thead>
+      <tbody>
+        {%- for line in order.line_items -%}<tr><td>{{ line.title | link_to: line.product.url }}</td><td>{{ line.quantity }}</td><td>{{ line.final_line_price | money }}</td></tr>{%- endfor -%}
+      </tbody>
+      <tfoot><tr><td colspan="2">{{ 'customer.total' | t }}</td><td>{{ order.total_net_amount | money }}</td></tr></tfoot>
+    </table>
+    {%- if order.shipping_address -%}<h2>{{ 'customer.shipping' | t }}</h2><p>{{ order.shipping_address | format_address }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "تفاصيل الطلب", "settings": [] }
+{% endschema %}

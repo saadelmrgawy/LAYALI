@@ -1,0 +1,52 @@
+<section class="section looks">
+  <div class="wrap">
+    {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
+    <div class="looks__row">
+      {%- for block in section.blocks -%}
+        <a class="look" href="{{ block.settings.link | default: routes.all_products_collection_url }}" data-reveal style="--d: {{ forloop.index0 | times: 140 }}ms" {{ block.shopify_attributes }}>
+          <span class="look__frame">
+            <span class="look__sky" data-stars="40"></span>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'look__img', sizes: '(min-width: 990px) 30vw, 80vw', widths: '450, 700, 900', alt: block.settings.title | escape }}
+            {%- else -%}
+              {% render 'layali-figure', look: block.settings.look, class: 'look__fig', depth: true %}
+            {%- endif -%}
+            <span class="look__shutter look__shutter--r"></span><span class="look__shutter look__shutter--l"></span>
+          </span>
+          <span class="look__num">{{ forloop.index | prepend: '0' }}</span>
+          <span class="look__title">{{ block.settings.title }}</span>
+          <span class="look__sub">{{ block.settings.subtitle }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "لوكات في أقواس",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "Lookbook" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "لكل ليلة لوك" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>قرّبي من أي شباك، هيتفتحلك ويوريكي اللوك.</p>" }
+  ],
+  "blocks": [{
+    "type": "look", "name": "لوك",
+    "settings": [
+      { "type": "text", "id": "title", "label": "الاسم", "default": "ليلة العيد" },
+      { "type": "text", "id": "subtitle", "label": "وصف قصير", "default": "عبايات بتفاصيل دهبي" },
+      { "type": "select", "id": "look", "label": "الرسمة", "options": [{ "value": "cocoa", "label": "بني" }, { "value": "night", "label": "أسود وروز" }, { "value": "olive", "label": "زيتي" }], "default": "cocoa" },
+      { "type": "image_picker", "id": "image", "label": "صورة (اختياري بدل الرسمة)" },
+      { "type": "url", "id": "link", "label": "الرابط" }
+    ]
+  }],
+  "max_blocks": 4,
+  "presets": [{
+    "name": "لوكات في أقواس",
+    "blocks": [
+      { "type": "look", "settings": { "title": "ليلة العيد", "subtitle": "عبايات بتفاصيل دهبي", "look": "cocoa" } },
+      { "type": "look", "settings": { "title": "ليلة السهرة", "subtitle": "فساتين سواريه ناعمة", "look": "night" } },
+      { "type": "look", "settings": { "title": "ليلة العمرة", "subtitle": "عبايات مريحة وواسعة", "look": "olive" } }
+    ]
+  }]
+}
+{% endschema %}

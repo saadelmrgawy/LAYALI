@@ -1,0 +1,8 @@
+{%- comment -%} Ambient particles for a mood (all GPU transforms). Param: mood {%- endcomment -%}
+{%- case mood -%}
+  {%- when 'winter' -%}<div class="mood-fx mood-fx--snow" aria-hidden="true"><i></i><i></i></div>
+  {%- when 'soiree' -%}<div class="mood-fx mood-fx--glitter" aria-hidden="true"><i></i><i></i></div>
+  {%- when 'umrah' -%}<div class="mood-fx mood-fx--doves" aria-hidden="true">{%- for i in (1..3) -%}<svg class="dove dove--{{ i }}" viewBox="-2 -12 32 18"><path d="M0 0 c6 -8 14 -10 20 -6 c-6 0 -10 3 -12 7 c6 -3 14 -2 18 2 c-8 -2 -16 0 -26 -3z" fill="#fff"/></svg>{%- endfor -%}</div>
+  {%- when 'sets' -%}<div class="mood-fx mood-fx--dots" aria-hidden="true"><i></i></div>
+  {%- else -%}<div class="mood-fx mood-fx--embers" aria-hidden="true"><i></i></div>
+{%- endcase -%}

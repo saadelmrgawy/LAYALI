@@ -1,0 +1,17 @@
+{%- comment -%} Params: product (or variant via target) {%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign compare = target.compare_at_price
+  assign price = target.price
+  if variant == blank and product.price_varies
+    assign price = product.price_min
+  endif
+-%}
+<div class="price{% if compare > price %} price--sale{% endif %}" data-price>
+  <span class="price__now" data-price-now>{{ price | money }}</span>
+  {%- if compare > price -%}
+    <s class="price__was" data-price-was>{{ compare | money }}</s>
+  {%- else -%}
+    <s class="price__was" data-price-was hidden></s>
+  {%- endif -%}
+</div>

@@ -1,0 +1,20 @@
+<section class="section rtext rtext--{{ section.settings.bg }}">
+  <div class="wrap wrap--narrow">
+    {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
+    {%- if section.settings.btn_label != blank -%}<div class="rtext__cta" data-reveal><a class="btn btn--gold" data-magnetic href="{{ section.settings.btn_link }}"><span>{{ section.settings.btn_label }}</span></a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "نص",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "عنوان" },
+    { "type": "richtext", "id": "text", "label": "النص", "default": "<p>اكتبي هنا.</p>" },
+    { "type": "text", "id": "btn_label", "label": "زرار" },
+    { "type": "url", "id": "btn_link", "label": "رابط" },
+    { "type": "select", "id": "bg", "label": "الخلفية", "options": [{ "value": "cream", "label": "كريمي" }, { "value": "sand", "label": "رملي" }, { "value": "night", "label": "ليلي" }], "default": "cream" }
+  ],
+  "presets": [{ "name": "نص" }]
+}
+{% endschema %}
