@@ -52,7 +52,8 @@
       <div class="pdp__info">
         <div class="pdp__sticky">
           {%- if section.settings.show_vendor and product.vendor != blank -%}<p class="pdp__vendor">{{ product.vendor }}</p>{%- endif -%}
-          <h1 class="pdp__title" data-intro>{{ product.title }}</h1>
+          {%- assign tparts = product.title | split: ' · ' -%}
+          <h1 class="pdp__title{% if tparts.size > 1 %} pdp__title--star{% endif %}" data-intro>{%- if tparts.size > 1 -%}<span class="pdp__star">{{ tparts[0] }}</span><span class="pdp__sub">{{ tparts.last }}</span>{%- else -%}{{ product.title }}{%- endif -%}</h1>
           <div class="pdp__price">{% render 'price', product: product, variant: current %}</div>
           {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
             <p class="pdp__tax">{%- if cart.taxes_included -%}{{ 'products.product.taxes_included' | t }}{%- endif -%}</p>

@@ -1531,3 +1531,8 @@ html.pre-seen .pre { display: none; }
 
 /* Aref Ruqaa sets words very tight and "و/ر/د" never join forward, so word gaps read like letter gaps: open them up */
 h1, h2, h3, [class*="__title"], .runway__name, .look__title, .mmenu__nav a { word-spacing: .22em; }
+
+/* product title: star name as the signature, the piece as a calm subtitle */
+.pdp__title--star { display: grid; gap: 4px; margin-bottom: 16px; line-height: 1.1; }
+.pdp__star { font-family: var(--f-display); font-size: clamp(32px, 3.2vw, 44px); color: var(--cocoa); }
+.pdp__sub { font-family: var(--f-body); font-weight: 600; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: color-mix(in srgb, var(--cocoa) 72%, transparent); word-spacing: normal; }
