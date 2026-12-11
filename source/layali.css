@@ -1372,3 +1372,6 @@ html.pre-seen .pre { display: none; }
 .hero .lf--3d .lf__rig { will-change: auto; }
 .hero .lf--3d.is-3d .lf__rig { will-change: transform; }
 .hero__fig--side .lf__back { animation: none; }
+.sizes__big { font-family: var(--f-display); font-size: clamp(34px, 4vw, 46px); min-width: 120px; }
+.chip { font-family: var(--f-body); font-size: 15px; font-weight: 700; }
+.pcard__size { font-family: var(--f-body); font-size: 11.5px; padding: 0 10px; }

@@ -59,12 +59,15 @@
       {%- if product.vendor != blank and settings.show_vendor -%}<p class="pcard__vendor">{{ product.vendor }}</p>{%- endif -%}
       <h3 class="pcard__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
       {% render 'price', product: product %}
-      {%- assign color_option = product.options_with_values | where: 'name', 'Color' | first -%}
-      {%- unless color_option -%}{%- assign color_option = product.options_with_values | where: 'name', 'اللون' | first -%}{%- endunless -%}
+      {%- assign color_option = nil -%}
+      {%- for opt in product.options_with_values -%}
+        {%- assign on = opt.name | downcase -%}
+        {%- if on contains 'color' or on contains 'colour' or on contains 'لون' -%}{%- assign color_option = opt -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
       {%- if color_option -%}
         <div class="pcard__swatches">
           {%- for val in color_option.values limit: 5 -%}
-            <span class="swatch" title="{{ val }}" style="--sw: {{ val.swatch.color | default: val | handleize }}"></span>
+            <span class="swatch" title="{{ val }}" style="--sw: {{ val.swatch.color | default: val | downcase | replace: 'bergundy', 'burgundy' | replace: ' ', '' }}"></span>
           {%- endfor -%}
         </div>
       {%- endif -%}

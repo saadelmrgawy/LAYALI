@@ -402,6 +402,7 @@
         sec.style.setProperty('--mark', (60 - i * (40 / Math.max(1, chips.length - 1))) + '%');
         $('[data-size-mark]', sec).style.top = (60 - i * (40 / Math.max(1, chips.length - 1))) + '%';
         set('[data-size-big]', c.dataset.size); set('[data-size-fits]', c.dataset.fits); set('[data-size-bust]', c.dataset.bust); set('[data-size-length]', c.dataset.length);
+        const rb = $('[data-row="bust"]', sec), rl = $('[data-row="length"]', sec); if (rb) rb.hidden = !c.dataset.bust; if (rl) rl.hidden = !c.dataset.length;
         bubble.textContent = c.dataset.size; bubble.classList.remove('is-pop'); void bubble.offsetWidth; bubble.classList.add('is-pop');
         const ch = $('[data-char]', sec); if (ch && L.react) L.react(ch, 'cheer');
       }));

@@ -20,7 +20,7 @@
         "m3": {
           "type": "message",
           "settings": {
-            "text": "مقاسات من M لحد 4XL"
+            "text": "مقاسات من 55 لحد 110 كيلو"
           }
         }
       },
@@ -45,7 +45,8 @@
           "type": "category",
           "settings": {
             "mood": "abaya",
-            "title": "عبايات"
+            "title": "عبايات",
+            "collection": "frontpage"
           }
         },
         "k2": {

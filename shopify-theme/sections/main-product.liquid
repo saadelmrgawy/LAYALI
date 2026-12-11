@@ -63,10 +63,10 @@
               {%- for option in product.options_with_values -%}
                 {%- assign is_color = false -%}
                 {%- assign oname = option.name | downcase -%}
-                {%- if oname == 'color' or oname == 'colour' or oname == 'اللون' or oname == 'لون' -%}{%- assign is_color = true -%}{%- endif -%}
+                {%- if oname contains 'color' or oname contains 'colour' or oname contains 'لون' -%}{%- assign is_color = true -%}{%- endif -%}
                 <fieldset class="opt{% if is_color %} opt--color{% endif %}" data-option="{{ forloop.index0 }}">
                   <legend>{{ option.name }}: <b data-option-value>{{ option.selected_value }}</b>
-                    {%- if oname == 'size' or oname == 'المقاس' or oname == 'مقاس' -%}
+                    {%- if oname contains 'size' or oname contains 'مقاس' -%}
                       <button class="opt__guide" type="button" data-open-size>{% render 'icon', name: 'ruler' %}{{ 'products.product.size_guide' | t }}</button>
                     {%- endif -%}
                   </legend>
@@ -75,7 +75,7 @@
                       <label class="opt__val">
                         <input type="radio" name="opt-{{ section.id }}-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
                         {%- if is_color -%}
-                          <span class="opt__sw" style="--sw: {{ value.swatch.color | default: value | handleize }}" title="{{ value | escape }}"></span>
+                          <span class="opt__sw" style="--sw: {{ value.swatch.color | default: value | downcase | replace: 'bergundy', 'burgundy' | replace: ' ', '' }}" title="{{ value | escape }}"></span>
                         {%- else -%}
                           <span>{{ value }}</span>
                         {%- endif -%}
@@ -148,7 +148,7 @@
     { "type": "checkbox", "id": "show_vendor", "label": "اسم البراند", "default": false },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "زرار اشتري الآن", "default": true },
     { "type": "page", "id": "size_page", "label": "صفحة جدول المقاسات (اختياري)" },
-    { "type": "richtext", "id": "size_chart", "label": "جدول المقاسات", "default": "<p><strong>M</strong>: وزن من 55 لـ 65 كجم</p><p><strong>L</strong>: وزن من 65 لـ 75 كجم</p><p><strong>XL</strong>: وزن من 75 لـ 85 كجم</p><p><strong>2XL</strong>: وزن من 85 لـ 95 كجم</p><p><strong>3XL</strong>: وزن من 95 لـ 105 كجم</p><p><strong>4XL</strong>: وزن من 105 لـ 120 كجم</p>" }
+    { "type": "richtext", "id": "size_chart", "label": "جدول المقاسات", "default": "<p><strong>مقاس 1</strong>: وزن من 55 لـ 78 كيلو</p><p><strong>مقاس 2</strong>: وزن من 79 لـ 100 كيلو</p><p>بعض الموديلات مقاس واحد من 55 لـ 100 كيلو، والمقاسات المتاحة مكتوبة في اختيارات كل منتج.</p>" }
   ],
   "blocks": [
     { "type": "trust", "name": "ميزة صغيرة", "settings": [
