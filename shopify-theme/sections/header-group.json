@@ -8,19 +8,19 @@
         "m1": {
           "type": "message",
           "settings": {
-            "text": "شحن مجاني على الطلبات من 1,500 جنيه"
+            "text": "شحن مجاني لحد باب بيتك على الطلبات من 1,500 جنيه"
           }
         },
         "m2": {
           "type": "message",
           "settings": {
-            "text": "كوليكشن الشتاء نزل"
+            "text": "كوليكشن شتاء 2027 نزل… والكميات محدودة"
           }
         },
         "m3": {
           "type": "message",
           "settings": {
-            "text": "مقاسات من 55 لحد 110 كيلو"
+            "text": "مقاسك على حسب وزنك: من 55 لـ 110 كيلو"
           }
         }
       },
@@ -46,35 +46,39 @@
           "settings": {
             "mood": "abaya",
             "title": "عبايات",
-            "collection": "frontpage"
+            "collection": "abayas"
           }
         },
         "k2": {
           "type": "category",
           "settings": {
             "mood": "umrah",
-            "title": "عمرة"
+            "title": "عمرة",
+            "collection": "umrah"
           }
         },
         "k3": {
           "type": "category",
           "settings": {
             "mood": "sets",
-            "title": "أطقم"
+            "title": "أطقم",
+            "collection": "sets"
           }
         },
         "k4": {
           "type": "category",
           "settings": {
             "mood": "soiree",
-            "title": "سواريه"
+            "title": "سواريه",
+            "collection": "soiree"
           }
         },
         "k5": {
           "type": "category",
           "settings": {
             "mood": "winter",
-            "title": "شتوي"
+            "title": "شتوي",
+            "collection": "frontpage"
           }
         }
       },

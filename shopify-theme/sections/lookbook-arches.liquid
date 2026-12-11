@@ -3,19 +3,26 @@
     {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
     <div class="looks__row">
       {%- for block in section.blocks -%}
-        <a class="look" href="{{ block.settings.link | default: routes.all_products_collection_url }}" data-reveal style="--d: {{ forloop.index0 | times: 140 }}ms" {{ block.shopify_attributes }}>
+        {%- assign lp = block.settings.product -%}
+        {%- assign href = block.settings.link | default: lp.url | default: routes.all_products_collection_url -%}
+        <a class="look" href="{{ href }}" data-reveal style="--d: {{ forloop.index0 | times: 140 }}ms" {{ block.shopify_attributes }}>
           <span class="look__frame">
             <span class="look__sky" data-stars="40"></span>
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'look__img', sizes: '(min-width: 990px) 30vw, 80vw', widths: '450, 700, 900', alt: block.settings.title | escape }}
             {%- else -%}
-              {% render 'layali-figure', look: block.settings.look, class: 'look__fig', depth: true %}
+              {%- if lp != blank and block.settings.look == 'auto' -%}
+                {% render 'layali-figure', product_obj: lp, class: 'look__fig', depth: true %}
+              {%- else -%}
+                {%- assign lk = block.settings.look | replace: 'auto', 'cocoa' -%}
+                {% render 'layali-figure', look: lk, class: 'look__fig', depth: true %}
+              {%- endif -%}
             {%- endif -%}
             <span class="look__shutter look__shutter--r"></span><span class="look__shutter look__shutter--l"></span>
           </span>
           <span class="look__num">{{ forloop.index | prepend: '0' }}</span>
           <span class="look__title">{{ block.settings.title }}</span>
-          <span class="look__sub">{{ block.settings.subtitle }}</span>
+          <span class="look__sub">{{ block.settings.subtitle | default: lp.title }}{%- if lp != blank -%}<b class="look__price">{{ lp.price | money }}</b>{%- endif -%}</span>
         </a>
       {%- endfor -%}
     </div>
@@ -34,7 +41,8 @@
     "settings": [
       { "type": "text", "id": "title", "label": "الاسم", "default": "ليلة العيد" },
       { "type": "text", "id": "subtitle", "label": "وصف قصير", "default": "عبايات بتفاصيل دهبي" },
-      { "type": "select", "id": "look", "label": "الرسمة", "options": [{ "value": "cocoa", "label": "بني" }, { "value": "night", "label": "أسود وروز" }, { "value": "olive", "label": "زيتي" }], "default": "cocoa" },
+      { "type": "product", "id": "product", "label": "المنتج اللي البنت لابساه" },
+      { "type": "select", "id": "look", "label": "الرسمة", "options": [{"value": "auto", "label": "تلقائي من المنتج"}, {"value": "cocoa", "label": "عبايه القهوه"}, {"value": "night", "label": "عبايه شمواه"}, {"value": "ivory", "label": "عبايه العمره"}, {"value": "wine", "label": "العبايه الكوت"}, {"value": "camel", "label": "عبايه كاب"}, {"value": "olive", "label": "عبايه كوين"}, {"value": "greycape", "label": "كاب جوخ شتوي"}, {"value": "coat", "label": "كوت جوخ شتوي"}, {"value": "tiger", "label": "عباية تايجر"}, {"value": "linen", "label": "فستان مريول كتان"}, {"value": "wool", "label": "عباية بحزام وسكارف جوخ"}, {"value": "rib", "label": "عبايه ريب شروق"}, {"value": "khaleeji", "label": "عباية خليجي"}, {"value": "gabardine", "label": "عبايه جبرديين"}, {"value": "butterfly", "label": "العبايه الفراشه"}, {"value": "princess", "label": "عبايه اميرتي"}, {"value": "dress", "label": "دريس ليالي"}, {"value": "cloche", "label": "عبايه كلوش"}, {"value": "flow", "label": "عبايه انسيابي"}, {"value": "sport", "label": "عبايه سبورت"}, {"value": "blazer", "label": "عبايه البليزر"}, {"value": "suit", "label": "سوت بيزك ب توكه"}, {"value": "suedescarf", "label": "عبايه شمواه اسكارف"}], "default": "auto" },
       { "type": "image_picker", "id": "image", "label": "صورة (اختياري بدل الرسمة)" },
       { "type": "url", "id": "link", "label": "الرابط" }
     ]

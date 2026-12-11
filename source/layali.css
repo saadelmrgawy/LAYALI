@@ -1382,3 +1382,53 @@ html.pre-seen .pre { display: none; }
 @media (max-width: 749px) { .opt__vals:not(.opt--color .opt__vals) { display: flex; flex-wrap: wrap; } .opt__vals .chip { flex: 1 1 auto; } }
 .pdp__dyn .shopify-payment-button__button--unbranded { background: var(--cocoa) !important; color: var(--gold-2) !important; font-family: var(--f-body); font-weight: 700; }
 .pdp__dyn .shopify-payment-button__button--unbranded:hover { background: var(--night) !important; }
+
+
+
+
+/* photos sit in the arch with the face/head in view */
+.pcard__img, .pdp__slide img, .look__img, .portal__img img, .clist__arch img, .mhero__img img, .citem__img img, .ditem__img img { object-position: 50% 18%; }
+.pdp__thumb img { object-position: 50% 15%; }
+/* "on the model" slide + thumb */
+.pdp__slide--model { background: radial-gradient(120% 80% at 50% 10%, var(--dusk), var(--night) 70%); }
+.pdp__model-sky { position: absolute; inset: 0; }
+.pdp__slide--model .pdp__ph { background: radial-gradient(55% 45% at 50% 35%, color-mix(in srgb, var(--gold) 26%, transparent), transparent); }
+.pdp__model-cap { position: absolute; bottom: 4%; inset-inline: 0; text-align: center; z-index: 2; color: var(--gold-2); font-family: var(--f-display); font-size: 22px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.pdp__thumb--model { position: relative; background: radial-gradient(120% 80% at 50% 10%, var(--dusk), var(--night) 75%); }
+.pdp__thumb-fig { position: absolute; inset: 10% 0 -18%; display: grid; place-items: start center; }
+.pdp__thumb-fig .lf { height: 100%; width: auto; }
+.look__price { display: block; margin-top: 4px; color: var(--cocoa); font-weight: 700; font-family: var(--f-body); }
+
+/* looks:start */
+.lf[data-look="cocoa"]{--gold:#c9a063;--ab:#262022;--dr:#262022;--hj:#232022;--cape:#6e4c36;--cuff:#6e4c36;--bag:#6e4c36;--f-cape:inline;--f-cuff:inline}
+.lf[data-look="night"]{--gold:#c9a063;--ab:#262022;--dr:#262022;--hj:#232022;--belt:#cf8f86;--scarf:#cf8f86;--bag:#cf8f86;--f-wrap:inline;--f-bow:inline;--f-scarf:inline;--f-gcuff:inline;--f-long:none}
+.lf[data-look="ivory"]{--gold:#c9a063;--ab:#f4efe4;--dr:#efe7d8;--hj:#ffffff;--trim:#e3a3ac;--cuff:#f7f2ea;--bag:#d9c29a;--f-trim:inline;--f-emb:inline;--f-cuff:inline}
+.lf[data-look="wine"]{--gold:#c9a063;--ab:#6a1d27;--dr:#1d1517;--hj:#221d1f;--lap:#521219;--belt:#2a0c12;--bag:#1d1517;--f-lap:inline;--f-buckle:inline;--f-gcuff:inline}
+.lf[data-look="camel"]{--gold:#c9a063;--ab:#262022;--dr:#262022;--hj:#232022;--cuff:#8a8786;--bag:#8a8786;--f-cuff:inline;--f-cbtn:inline}
+.lf[data-look="olive"]{--gold:#c9a063;--ab:#262022;--dr:#262022;--hj:#232022;--lap:#302b2a;--cuff:#302b2a;--bag:#ecd3a0;--f-lap:inline;--f-pin:inline;--f-cuff:inline;--f-btn:inline}
+.lf[data-look="greycape"]{--gold:#c9a063;--ab:#262022;--dr:#262022;--hj:#232022;--cape:#6f6d6c;--bag:#3a3434;--f-cape:inline;--f-gcuff:inline}
+.lf[data-look="coat"]{--gold:#c9a063;--ab:#1f1b1c;--dr:#1f1b1c;--hj:#232022;--bag:#c9a063;--f-placket:inline;--f-gcuff:inline}
+.lf[data-look="tiger"]{--gold:#c9a063;--ab:#262022;--dr:#3b2a1c;--hj:#232022;--trim:#c9a063;--bag:#c9a063;--belt:#c9a063;--f-trim:inline;--f-gcuff:inline;--f-band:inline}
+.lf[data-look="linen"]{--gold:#c9a063;--ab:#f3efe8;--dr:#c9b48c;--hj:#e8dcc4;--cuff:#f3efe8;--bag:#7b7650;--f-cuff:inline}
+.lf[data-look="wool"]{--gold:#c9a063;--ab:#262022;--dr:#b88f66;--hj:#232022;--cuff:#b88f66;--scarf:#a88a68;--belt:#b88f66;--bag:#b88f66;--f-cuff:inline;--f-scarf:inline;--f-band:inline}
+.lf[data-look="rib"]{--gold:#c9a063;--ab:#6b3a22;--dr:#6b3a22;--hj:#9aa2aa;--bag:#2a1a12;--f-hprint:inline;--f-wrap:inline;--f-gcuff:inline;--f-long:none}
+.lf[data-look="khaleeji"]{--gold:#c9a063;--ab:#1e1a1b;--dr:#1e1a1b;--hj:#232022;--cuff:#b48a4a;--bag:#b48a4a;--f-cuff:inline;--f-cbtn:inline;--f-gcuff:inline}
+.lf[data-look="gabardine"]{--gold:#c9a063;--ab:#1f1b1c;--dr:#1f1b1c;--hj:#f2efea;--belt:#1f1b1c;--bag:#1f1b1c;--f-wrap:inline;--f-bpin:inline;--f-placket:inline;--f-band:inline;--f-long:none}
+.lf[data-look="butterfly"]{--gold:#c9a063;--ab:#262022;--dr:#262022;--hj:#232022;--cape:#5c5048;--bag:#5c5048;--f-cape:inline;--f-pin:inline}
+.lf[data-look="princess"]{--gold:#c9a063;--ab:#4a1e2c;--dr:#141012;--hj:#f2efe9;--lap:#3a1522;--bag:#141012;--f-wrap:inline;--f-lap:inline;--f-gcuff:inline;--f-long:none}
+.lf[data-look="dress"]{--gold:#c9a063;--ab:#7d8668;--dr:#f1ebe0;--hj:#d9cbb6;--belt:#7d8668;--bag:#ead9c0;--f-wrap:inline;--f-bow:inline;--f-long:none}
+.lf[data-look="cloche"]{--gold:#c9a063;--ab:#1c1819;--dr:#1c1819;--hj:#f2efea;--bag:#2a2224;--f-wrap:inline;--f-bpin:inline;--f-stripe:inline;--f-long:none}
+.lf[data-look="flow"]{--gold:#c9a063;--ab:#1c1819;--dr:#1c1819;--hj:#232022;--bag:#e8e4de;--f-bpin:inline}
+.lf[data-look="sport"]{--gold:#c9a063;--ab:#6a4429;--dr:#24170f;--hj:#f2efea;--bag:#24170f;--f-placket:inline;--f-gcuff:inline}
+.lf[data-look="blazer"]{--gold:#c9a063;--ab:#d9d6cf;--dr:#e3e0da;--hj:#8f8d5e;--cuff:#e3e0da;--bag:#e58fa0;--f-wrap:inline;--f-emb:inline;--f-cuff:inline;--f-long:none}
+.lf[data-look="suit"]{--gold:#c9a063;--ab:#5a1f25;--dr:#5a1f25;--hj:#e9d6bc;--lap:#4a171c;--belt:#3a1015;--bag:#1d1517;--f-lap:inline;--f-buckle:inline;--f-cbtn:inline}
+.lf[data-look="suedescarf"]{--gold:#c9a063;--ab:#5b3a2a;--dr:#5b3a2a;--hj:#d8c2a6;--scarf:#d8c2a6;--bag:#d8c2a6;--f-scarf:inline;--f-gcuff:inline}
+/* looks:end */
+
+/* runway turn: the model spins once to show the outfit front and back */
+@keyframes lfSpin { 0% { transform: rotateY(0) } 50% { transform: rotateY(180deg) translateY(-6px) } 100% { transform: rotateY(360deg) } }
+@keyframes lfFlare { 0%, 100% { scale: 1 1 } 30%, 70% { scale: 1.07 1 } }
+.lf.is-spin .lf__rig { animation: lfSpin 1.8s cubic-bezier(.6, .05, .4, .95) !important; transition: none; }
+.lf.is-spin .lf__body { transform-origin: 50% 100%; animation: lfFlare 1.8s ease-in-out; }
+.lf.is-back { --dr: var(--ab); --f-trim: none; --f-emb: none; --f-lap: none; --f-pin: none; --f-btn: none; --f-placket: none; --f-stripe: none; --f-buckle: none; --f-bow: none; --f-band: none; --f-hood: inline; }
+.lf.is-back .lf__pupil, .lf.is-back .lf__cheeks { visibility: hidden; }

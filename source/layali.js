@@ -619,13 +619,24 @@
       else if (kind === 'wave') { mood(c, 'happy', 2600); cls(c, 'is-wave', 2600); }
       else if (kind === 'hello') { mood(c, 'happy', 1300); cls(c, 'is-hop', 750); hearts(c, 3); }
       else if (kind === 'wow') { mood(c, 'wow', 700); }
+      else if (kind === 'spin') spin(c);
+    }
+    // catwalk turn: she spins once so the shopper sees the whole outfit, front and back
+    function spin(c) {
+      if (reduce || c.spinning) return;
+      c.spinning = true; mood(c, 'happy', 1900);
+      clearTimeout(c.t3d); c.rig.style.transform = ''; c.el.classList.remove('is-3d');
+      cls(c, 'is-spin', 1800);
+      setTimeout(() => c.el.classList.add('is-back'), 430);
+      setTimeout(() => c.el.classList.remove('is-back'), 1330);
+      setTimeout(() => { c.spinning = false; hearts(c, 4); }, 1800);
     }
     L.react = react;
 
     // visibility: only on-screen characters think
     const io = new IntersectionObserver(es => es.forEach(e => {
       const c = byEl.get(e.target); c.visible = e.isIntersecting;
-      if (c.visible && !c.greeted && !c.bubble) { c.greeted = true; setTimeout(() => c.visible && react(c, 'hello'), 500 + Math.random() * 500); }
+      if (c.visible && !c.greeted && !c.bubble) { c.greeted = true; setTimeout(() => c.visible && react(c, 'spin'), 500 + Math.random() * 600); }
     }), { threshold: .35 });
     list.forEach(c => io.observe(c.el));
 
@@ -652,7 +663,7 @@
         const pt = `translate(${(dx * 2.4).toFixed(1)}px, ${(dy * 1.6).toFixed(1)}px)`;
         if (pt !== c.lastPt) { c.lastPt = pt; c.pupils.forEach(p => { p.style.transform = pt; }); }
         if (c.head && c.el.dataset.mood !== 'sleep') { c.head.style.rotate = (dx * 4).toFixed(1) + 'deg'; c.head.style.translate = `${(dx * 3).toFixed(1)}px ${(dy * 2).toFixed(1)}px`; }
-        if (c.depth) {
+        if (c.depth && !c.spinning) {
           c.el.classList.add('is-3d');
           c.rig.style.transform = `rotateX(${(-dy * 5).toFixed(1)}deg) rotateY(${(dx * 11).toFixed(1)}deg)`;
           clearTimeout(c.t3d); c.t3d = setTimeout(() => { c.rig.style.transform = ''; setTimeout(() => c.el.classList.remove('is-3d'), 520); }, 1600);
@@ -672,12 +683,21 @@
     list.forEach(c => {
       c.el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; c.base = 'happy'; if (!c.busy) mood(c, 'happy'); });
       c.el.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; c.base = 'idle'; if (!c.busy) mood(c, 'idle'); });
-      c.el.addEventListener('click', () => { react(c, 'laugh'); const l = lines(c); say(c, l[Math.floor(Math.random() * l.length)]); });
+      c.el.addEventListener('click', () => { react(c, c.spinning ? 'laugh' : 'spin'); const l = lines(c); say(c, l[Math.floor(Math.random() * l.length)]); });
     });
     // product cards with a character smile when the card is hovered
     $$('.pcard').forEach(card => { const ch = $('[data-char]', card); if (!ch) return; const c = byEl.get(ch);
       card.addEventListener('pointerenter', () => { c.base = 'happy'; if (!c.busy) mood(c, 'happy'); });
       card.addEventListener('pointerleave', () => { c.base = 'idle'; if (!c.busy) mood(c, 'idle'); }); });
+
+    // runway: every few seconds one on-screen model turns to show her outfit
+    setInterval(() => {
+      if (document.hidden || sleeping) return;
+      const v = visible().filter(c => !c.busy && !c.spinning); if (!v.length) return;
+      react(v[Math.floor(Math.random() * v.length)], 'spin');
+    }, 6500);
+    // product page: the "on the model" slide turns when it is shown
+    $$('.pdp__thumb--model').forEach(t => t.addEventListener('click', () => { const ch = $('.pdp__slide--model [data-char]'); ch && setTimeout(() => react(ch, 'spin'), 350); }));
 
     // the shop reacts to the shopper
     document.addEventListener('layali:cart', () => {
@@ -721,7 +741,7 @@
         const r = ratio.get(l), open = l.classList.contains('is-in');
         if (rowSeen && r >= .6 && !open) {
           l.classList.add('is-in');
-          const ch = $('[data-char]', l); ch && L.react && setTimeout(() => L.react(ch, 'hello'), 1000);
+          const ch = $('[data-char]', l); ch && L.react && setTimeout(() => L.react(ch, 'spin'), 900);
         } else if (open && (!rowSeen || (swipe && r < .2))) l.classList.remove('is-in');
       });
       const setup = () => {

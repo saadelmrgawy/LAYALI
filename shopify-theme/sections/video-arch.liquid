@@ -13,7 +13,7 @@
         {%- elsif section.settings.video_url != blank -%}
           <video class="vid__media" src="{{ section.settings.video_url }}" muted loop playsinline preload="metadata"></video>
         {%- else -%}
-          <div class="vid__ph"><div data-stars="70"></div>{% render 'layali-figure', look: 'olive', class: 'vid__fig', depth: true %}</div>
+          <div class="vid__ph"><div data-stars="70"></div>{% render 'layali-figure', look: 'suit', class: 'vid__fig', depth: true %}</div>
         {%- endif -%}
       </div>
       <svg class="vid__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/></svg>

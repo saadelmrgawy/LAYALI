@@ -31,20 +31,20 @@
                     {{ media | media_tag }}
                 {%- endcase -%}
               </figure>
-            {%- else -%}
-              <figure class="pdp__slide is-active"><div class="pdp__ph">{% render 'layali-figure', look: 'cocoa' %}</div></figure>
             {%- endfor -%}
+            <figure class="pdp__slide pdp__slide--model{% if product.media.size == 0 %} is-active{% endif %}"><span class="pdp__model-sky" data-stars="60"></span><div class="pdp__ph">{% render 'layali-figure', product_obj: product, depth: true %}</div><figcaption class="pdp__model-cap">{{ 'products.product.on_model' | t }}</figcaption></figure>
           </div>
           {% render 'discount-badge', product: product, class: 'pdp__badge' %}
           <svg class="pdp__frame" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 128.5 V46 C1.5 20 24 1.5 50 1.5 C76 1.5 98.5 20 98.5 46 V128.5 Z"/></svg>
         </div>
-        {%- if product.media.size > 1 -%}
+        {%- if product.media.size > 0 -%}
           <div class="pdp__thumbs">
             {%- for media in product.media -%}
               <button type="button" class="pdp__thumb{% if media.id == featured.id %} is-active{% endif %}" data-thumb="{{ forloop.index0 }}" aria-label="{{ 'products.product.media' | t: n: forloop.index }}">
                 {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
               </button>
             {%- endfor -%}
+            <button type="button" class="pdp__thumb pdp__thumb--model" data-thumb="{{ product.media.size }}" aria-label="{{ 'products.product.on_model' | t }}"><span class="pdp__thumb-fig">{% render 'layali-figure', product_obj: product %}</span></button>
           </div>
         {%- endif -%}
       </div>

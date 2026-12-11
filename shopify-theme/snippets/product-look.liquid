@@ -1,0 +1,27 @@
+{%- comment -%} Returns the character look that wears this product (p). New products: add a line, or set the product metafield custom.layali_look. {%- endcomment -%}
+{%- if p.metafields.custom.layali_look != blank -%}{{ p.metafields.custom.layali_look }}{%- else -%}{%- case p.id -%}
+{%- when 10291723993397 -%}greycape
+{%- when 10291727565109 -%}coat
+{%- when 10292332462389 -%}tiger
+{%- when 10292333248821 -%}linen
+{%- when 10340083269941 -%}wool
+{%- when 10367108383029 -%}rib
+{%- when 10371259367733 -%}khaleeji
+{%- when 10413632717109 -%}olive
+{%- when 10459023081781 -%}gabardine
+{%- when 10467315581237 -%}butterfly
+{%- when 10467687563573 -%}princess
+{%- when 10474897506613 -%}dress
+{%- when 10542833795381 -%}cloche
+{%- when 10636455674165 -%}flow
+{%- when 10778970456373 -%}sport
+{%- when 15418880229685 -%}ivory
+{%- when 15465655107893 -%}night
+{%- when 15493894766901 -%}camel
+{%- when 15493934809397 -%}blazer
+{%- when 15528616296757 -%}cocoa
+{%- when 15528629010741 -%}suit
+{%- when 15532984828213 -%}suedescarf
+{%- when 15574121382197 -%}wine
+{%- else -%}{%- assign t = p.title | downcase -%}{%- if t contains 'عمر' -%}ivory{%- elsif t contains 'كاب' -%}cocoa{%- elsif t contains 'كوت' -%}wine{%- else -%}flow{%- endif -%}
+{%- endcase -%}{%- endif -%}
