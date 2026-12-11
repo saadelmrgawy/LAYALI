@@ -32,7 +32,7 @@
                 {%- endcase -%}
               </figure>
             {%- endfor -%}
-            <figure class="pdp__slide pdp__slide--model{% if product.media.size == 0 %} is-active{% endif %}"><span class="pdp__model-sky" data-stars="60"></span><div class="pdp__ph">{% render 'layali-figure', product_obj: product, depth: true %}</div><figcaption class="pdp__model-cap">{{ 'products.product.on_model' | t }}</figcaption></figure>
+            <figure class="pdp__slide pdp__slide--model{% if product.media.size == 0 %} is-active{% endif %}"><span class="pdp__model-sky" data-stars="60"></span>{%- capture plook -%}{% render 'product-look', p: product %}{%- endcapture -%}<div class="pdp__ph m3d" data-3d="lazy" data-src="{{ 'layali-3d.js' | asset_url }}" data-look="{{ plook | strip }}"><div class="m3d__poster">{% render 'layali-figure', product_obj: product, depth: true %}</div><span class="m3d__hint">{{ 'products.product.drag_3d' | t }}</span></div><figcaption class="pdp__model-cap">{{ 'products.product.on_model' | t }}</figcaption></figure>
           </div>
           {% render 'discount-badge', product: product, class: 'pdp__badge' %}
           <svg class="pdp__frame" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 128.5 V46 C1.5 20 24 1.5 50 1.5 C76 1.5 98.5 20 98.5 46 V128.5 Z"/></svg>

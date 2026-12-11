@@ -362,6 +362,86 @@
         "title": "خليكي أول واحدة تلبسها",
         "text": "<p>القطع الجديدة بتخلص في أيام. اشتركي وهيوصلك الكوليكشن والخصومات قبل ما تنزل للكل.</p>"
       }
+    },
+    "runway": {
+      "type": "runway-3d",
+      "blocks": {
+        "p0": {
+          "type": "piece",
+          "settings": {
+            "product": "عبايه-القهوه-☕️",
+            "look": "auto"
+          }
+        },
+        "p1": {
+          "type": "piece",
+          "settings": {
+            "product": "العبايه-الكوت",
+            "look": "auto"
+          }
+        },
+        "p2": {
+          "type": "piece",
+          "settings": {
+            "product": "عبايه-البليزر👸🏻",
+            "look": "auto"
+          }
+        },
+        "p3": {
+          "type": "piece",
+          "settings": {
+            "product": "عبايه-شمواه-🍂",
+            "look": "auto"
+          }
+        },
+        "p4": {
+          "type": "piece",
+          "settings": {
+            "product": "untitled-21-nov-at-1-45-am",
+            "look": "auto"
+          }
+        },
+        "p5": {
+          "type": "piece",
+          "settings": {
+            "product": "عبايه-كاب🍷",
+            "look": "auto"
+          }
+        },
+        "p6": {
+          "type": "piece",
+          "settings": {
+            "product": "عبايه-العمره-🕋",
+            "look": "auto"
+          }
+        },
+        "p7": {
+          "type": "piece",
+          "settings": {
+            "product": "عبايه-كوين",
+            "look": "auto"
+          }
+        },
+        "p8": {
+          "type": "piece",
+          "settings": {
+            "product": "عباية-بحزام-وسكارف-جوخ",
+            "look": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -371,6 +451,7 @@
     "cats",
     "story",
     "looks",
+    "runway",
     "sizes",
     "video",
     "reviews",

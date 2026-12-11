@@ -730,6 +730,33 @@
     wake();
   }
 
+  /* ---------- 3D runway: the WebGL model loads only when it is about to be seen ---------- */
+  function model3d() {
+    const els = $$('[data-3d]'); if (!els.length) return;
+    let p = null;
+    const load = src => p || (p = new Promise((res, rej) => { if (window.Layali3D) return res(); const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
+    const start = el => {
+      if (el.dataset.started) return; el.dataset.started = '1'; el.classList.add('is-loading');
+      load(el.dataset.src).then(() => { const api = window.Layali3D.mount(el, el.dataset.look); el.classList.remove('is-loading'); if (!api) el.classList.add('no-3d'); }).catch(() => el.classList.remove('is-loading'));
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '250px' });
+    els.forEach(el => {
+      const slide = el.closest('.pdp__slide--model');
+      if (slide) { const go = () => slide.classList.contains('is-active') && start(el); new MutationObserver(go).observe(slide, { attributes: true, attributeFilter: ['class'] }); go(); }
+      else io.observe(el);
+    });
+    $$('[data-runway]').forEach(sec => {
+      const st = $('[data-3d]', sec), chips = $$('.runway__chip', sec);
+      const put = (k, v) => { const n = $('[data-r-' + k + ']', sec); if (!n) return; if (k === 'url') n.href = v; else n.textContent = v; };
+      chips.forEach(ch => ch.addEventListener('click', () => {
+        chips.forEach(c => { c.classList.toggle('is-on', c === ch); c.setAttribute('aria-selected', c === ch); });
+        st.dataset.look = ch.dataset.look;
+        if (st.__l3d) { st.__l3d.set(ch.dataset.look); st.__l3d.spin(); }
+        put('title', ch.dataset.title); put('price', ch.dataset.price); put('compare', ch.dataset.compare); put('url', ch.dataset.url);
+      }));
+    });
+  }
+
   /* ---------- lookbook windows: closed until you reach them, each opens as you swipe onto it ---------- */
   function lookDoors(scope = document) {
     $$('.looks__row', scope).forEach(row => {
@@ -793,7 +820,7 @@
   function init() {
     preloader();
     if (!$('#Preloader')) startIntro();
-    stars(); reveal(); header(); cart(); wishlist(); product(); recs(); collection(); sizes(); sliders(); videos(); characters(); scrollFx(); heroDepth(); cursor(); account(); pauseOffscreen(); fabAway(); lookDoors();
+    stars(); reveal(); header(); cart(); wishlist(); product(); recs(); collection(); sizes(); sliders(); videos(); characters(); scrollFx(); heroDepth(); cursor(); account(); pauseOffscreen(); fabAway(); lookDoors(); model3d();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

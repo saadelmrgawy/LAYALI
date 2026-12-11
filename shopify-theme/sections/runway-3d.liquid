@@ -1,0 +1,78 @@
+{%- comment -%} 3D runway: a model turns on a pedestal wearing the selected Layali piece. The 3D engine loads only when this section is reached. {%- endcomment -%}
+{%- liquid
+  assign first = section.blocks.first
+  assign fp = first.settings.product
+  if first.settings.look != 'auto'
+    assign flook = first.settings.look
+  elsif fp != blank
+    capture flook
+      render 'product-look', p: fp
+    endcapture
+  else
+    assign flook = 'cocoa'
+  endif
+  assign flook = flook | strip
+-%}
+<section class="section runway" data-runway>
+  <div class="wrap runway__in">
+    <div class="runway__copy">
+      {% render 'section-head', kicker: section.settings.kicker, title: section.settings.title, text: section.settings.text %}
+      <div class="runway__chips" role="tablist" aria-label="{{ section.settings.title | escape }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign p = block.settings.product
+            if block.settings.look != 'auto'
+              assign lk = block.settings.look
+            elsif p != blank
+              capture lk
+                render 'product-look', p: p
+              endcapture
+            else
+              assign lk = 'cocoa'
+            endif
+            assign lk = lk | strip
+          -%}
+          <button type="button" role="tab" class="runway__chip{% if forloop.first %} is-on{% endif %}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-look="{{ lk }}" data-title="{{ p.title | default: block.settings.title | escape }}" data-price="{% if p != blank %}{{ p.price | money | escape }}{% endif %}" data-compare="{% if p.compare_at_price > p.price %}{{ p.compare_at_price | money | escape }}{% endif %}" data-url="{{ p.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+            {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+            <span>{{ p.title | default: block.settings.title }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+      <div class="runway__card" aria-live="polite">
+        <p class="runway__name" data-r-title>{{ fp.title | default: first.settings.title }}</p>
+        <p class="runway__price"><b data-r-price>{% if fp != blank %}{{ fp.price | money }}{% endif %}</b> <s data-r-compare>{% if fp.compare_at_price > fp.price %}{{ fp.compare_at_price | money }}{% endif %}</s></p>
+        <a class="btn btn--gold" data-r-url href="{{ fp.url | default: routes.all_products_collection_url }}">{{ section.settings.btn_label }}</a>
+      </div>
+    </div>
+    <div class="runway__stage">
+      <div class="runway__sky" data-stars="60"></div>
+      <div class="m3d" data-3d data-src="{{ 'layali-3d.js' | asset_url }}" data-look="{{ flook }}">
+        <div class="m3d__poster">{% render 'layali-figure', look: flook %}</div>
+        <span class="m3d__hint">{{ section.settings.hint }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "عرض أزياء 3D",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "سطر صغير", "default": "3D Runway" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "لفّيها 360° قبل ما تطلبيها" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>اختاري القطعة والموديل هتلبسها وتلف قدامك. اسحبي بإيدك وشوفيها من كل ناحية.</p>" },
+    { "type": "text", "id": "hint", "label": "تلميح السحب", "default": "اسحبي يمين وشمال ولفّيها" },
+    { "type": "text", "id": "btn_label", "label": "زرار الطلب", "default": "اطلبيها دلوقتي" }
+  ],
+  "blocks": [{
+    "type": "piece", "name": "قطعة",
+    "settings": [
+      { "type": "product", "id": "product", "label": "المنتج" },
+      { "type": "text", "id": "title", "label": "اسم (لو مفيش منتج)" },
+      { "type": "select", "id": "look", "label": "الموديل", "options": [{"value": "auto", "label": "تلقائي من المنتج"}, {"value": "cocoa", "label": "عبايه القهوه"}, {"value": "night", "label": "عبايه شمواه"}, {"value": "ivory", "label": "عبايه العمره"}, {"value": "wine", "label": "العبايه الكوت"}, {"value": "camel", "label": "عبايه كاب"}, {"value": "olive", "label": "عبايه كوين"}, {"value": "blazer", "label": "عبايه البليزر"}, {"value": "suit", "label": "سوت بيزك ب توكه"}, {"value": "wool", "label": "عباية بحزام وسكارف جوخ"}], "default": "auto" }
+    ]
+  }],
+  "max_blocks": 10,
+  "presets": [{ "name": "عرض أزياء 3D", "blocks": [{ "type": "piece" }, { "type": "piece" }, { "type": "piece" }] }]
+}
+{% endschema %}

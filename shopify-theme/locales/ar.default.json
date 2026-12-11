@@ -124,7 +124,8 @@
       "sold_out": "خلصت",
       "taxes_included": "السعر شامل الضرايب",
       "unavailable": "مش متاحة",
-      "on_model": "على الموديل"
+      "on_model": "الموديل 3D",
+      "drag_3d": "اسحبي ولفّيها 360°"
     }
   },
   "search": {
