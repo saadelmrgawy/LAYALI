@@ -1528,3 +1528,6 @@ html.pre-seen .pre { display: none; }
   .vault__item .pcard__title { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .vault__low { animation: none; } }
+
+/* Aref Ruqaa sets words very tight and "و/ر/د" never join forward, so word gaps read like letter gaps: open them up */
+h1, h2, h3, [class*="__title"], .runway__name, .look__title, .mmenu__nav a { word-spacing: .22em; }
