@@ -22,9 +22,16 @@
           "settings": {
             "text": "مقاسك على حسب وزنك: من 55 لـ 110 كيلو"
           }
+        },
+        "m4": {
+          "type": "message",
+          "settings": {
+            "text": "✦ كنوز ليالي رجعت: موديلات اختفت ورجعت بكميات محدودة"
+          }
         }
       },
       "block_order": [
+        "m4",
         "m1",
         "m2",
         "m3"
@@ -80,6 +87,14 @@
             "title": "شتوي",
             "collection": "frontpage"
           }
+        },
+        "k6": {
+          "type": "category",
+          "settings": {
+            "mood": "soiree",
+            "title": "كنوز ليالي ✦",
+            "collection": "kunooz-layali"
+          }
         }
       },
       "block_order": [
@@ -87,7 +102,8 @@
         "k2",
         "k3",
         "k4",
-        "k5"
+        "k5",
+        "k6"
       ]
     }
   },

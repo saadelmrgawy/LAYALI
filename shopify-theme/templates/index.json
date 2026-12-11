@@ -98,7 +98,7 @@
         "columns": "4",
         "bg": "cream",
         "show_all": true,
-        "collection": "frontpage"
+        "collection": "best-sellers"
       }
     },
     "cats": {
@@ -442,6 +442,14 @@
         "p8"
       ],
       "settings": {}
+    },
+    "vault": {
+      "type": "treasures",
+      "settings": {
+        "collection": "kunooz-layali",
+        "look": "princess",
+        "limit": 14
+      }
     }
   },
   "order": [
@@ -449,6 +457,7 @@
     "marquee",
     "winter",
     "cats",
+    "vault",
     "story",
     "looks",
     "runway",

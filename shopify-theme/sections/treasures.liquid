@@ -1,0 +1,49 @@
+{%- comment -%} "Kunooz Layali": a night vault that opens on a gold-lit row of the pieces that came back. {%- endcomment -%}
+{%- assign coll = section.settings.collection -%}
+<section class="section vault" data-vault>
+  <div class="vault__sky" data-stars="90" aria-hidden="true"></div>
+  <div class="vault__sweep" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="vault__head">
+      <div class="vault__fig" aria-hidden="true">{% render 'layali-figure', look: section.settings.look, depth: true %}</div>
+      <div class="vault__copy">
+        <span class="vault__pill"><i></i>{{ section.settings.pill }}</span>
+        <h2 class="vault__title" data-intro>{{ section.settings.title }}</h2>
+        <div class="vault__text">{{ section.settings.text }}</div>
+        <div class="vault__stats">
+          <span><b data-count="{{ coll.products_count | default: 14 }}">{{ coll.products_count | default: 14 }}</b>{{ section.settings.stat_label }}</span>
+          <span><b>✦</b>{{ section.settings.stat2 }}</span>
+        </div>
+        {%- if coll != blank -%}<a class="btn btn--gold" data-magnetic href="{{ coll.url }}">{{ section.settings.btn_label }}</a>{%- endif -%}
+      </div>
+    </div>
+    <div class="vault__row" data-drag-row>
+      {%- if coll != blank -%}
+        {%- for product in coll.products limit: section.settings.limit -%}
+          <div class="vault__item" style="--i: {{ forloop.index0 }}">
+            <span class="vault__ribbon">{{ section.settings.ribbon }}</span>
+            {% render 'product-card', product: product, index: forloop.index0 %}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "كنوز ليالي",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "الكوليكشن" },
+    { "type": "text", "id": "pill", "label": "الشارة", "default": "رجعت بطلبكم · كميات محدودة" },
+    { "type": "text", "id": "title", "label": "العنوان", "default": "كنوز ليالي" },
+    { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>موديلات اتطلبت كتير واختفت… ورجعنالها تاني. خديها قبل ما تتقفل الخزنة.</p>" },
+    { "type": "text", "id": "stat_label", "label": "تحت الرقم", "default": "موديل رجعوا" },
+    { "type": "text", "id": "stat2", "label": "ميزة", "default": "بنفس المقاسات بالوزن" },
+    { "type": "text", "id": "ribbon", "label": "شريط الكارت", "default": "كنز" },
+    { "type": "text", "id": "btn_label", "label": "الزرار", "default": "افتحي الخزنة" },
+    { "type": "range", "id": "limit", "label": "عدد المنتجات", "min": 4, "max": 16, "step": 1, "default": 12 },
+    { "type": "select", "id": "look", "label": "البنت", "options": [{"value": "khaleeji", "label": "عباية خليجي"}, {"value": "cloche", "label": "عبايه كلوش"}, {"value": "greycape", "label": "كاب جوخ"}, {"value": "princess", "label": "عبايه اميرتي"}, {"value": "dress", "label": "دريس ليالي"}], "default": "princess" }
+  ],
+  "presets": [{ "name": "كنوز ليالي" }]
+}
+{% endschema %}
