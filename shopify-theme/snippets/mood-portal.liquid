@@ -35,7 +35,7 @@
     <span class="portal__bg"></span>
     {%- if portal_size != 'sm' -%}{%- if m == 'abaya' or m == 'soiree' or m == 'winter' -%}<span class="portal__sky" data-stars="40"></span>{%- endif -%}{%- endif -%}
     {%- if portal_size != 'sm' -%}{% render 'mood-fx', mood: m %}{%- endif -%}
-    <span class="portal__scene">{% render 'mood-art', mood: m, kind: 'scene' %}</span>
+    {%- if portal_size != 'sm' -%}<span class="portal__scene">{% render 'mood-art', mood: m, kind: 'scene' %}</span>{%- endif -%}
     {%- if image != blank -%}
       <span class="portal__img">{{ image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 70vw', widths: '350, 500, 700', alt: name | escape }}</span>
     {%- elsif portal_size != 'sm' -%}
