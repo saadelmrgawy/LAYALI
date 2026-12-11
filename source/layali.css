@@ -1502,3 +1502,29 @@ html.pre-seen .pre { display: none; }
   .vault__row { grid-auto-columns: 66vw; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
 }
 @media (prefers-reduced-motion: reduce) { .vault__sweep, .vault__title, .vault__pill i { animation: none; } }
+
+/* vault v2: everything visible, no sliders */
+.vault__row { display: none; }
+.vault__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+.vault__item { position: relative; padding: 6px 6px 8px; border-radius: 120px 120px 16px 16px; background: linear-gradient(var(--night), var(--night)) padding-box, linear-gradient(160deg, #fff1c9, #b8873f 40%, #5d3013 70%, #ecd3a0) border-box; border: 1.5px solid transparent; box-shadow: 0 18px 36px -20px rgba(0,0,0,.8); transition: transform .5s var(--ease-out), box-shadow .5s; }
+.vault__item:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -20px rgba(0,0,0,.85), 0 0 34px -10px color-mix(in srgb, var(--gold) 60%, transparent); }
+.vault__item .pcard__title { font-size: 15px; line-height: 1.3; }
+.vault__item .pcard__title, .vault__item .pcard a { color: var(--cream); }
+.vault__item .price { font-size: 13px; flex-wrap: wrap; justify-content: center; }
+.vault__item .pcard__info { padding-top: 8px; }
+.vault__item .pcard__swatches, .vault__item .pcard__quick, .vault__item .pcard__sizes { display: none; }
+.vault__item .pcard__badge { scale: .78; transform-origin: top right; }
+.vault__ribbon { top: 12px; inset-inline-end: -5px; padding: 3px 10px; font-size: 11px; }
+.vault__low { position: absolute; z-index: 3; top: 40%; inset-inline: 10px; text-align: center; padding: 5px 8px; border-radius: 99px; background: rgba(180, 30, 40, .88); color: #fff; font-size: 12px; font-weight: 800; box-shadow: 0 8px 18px -8px rgba(0,0,0,.7); animation: vaultLow 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes vaultLow { 50% { transform: scale(1.06) } }
+.vault__item.is-out .pcard__img { filter: grayscale(.55) brightness(.75); }
+.vault__notify { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 8px 4px 2px; padding: 8px 6px; border-radius: 99px; background: #25d366; color: #0b2e17; font-size: 12.5px; font-weight: 800; transition: .3s var(--ease-out); }
+.vault__notify:hover { background: #3ee27a; transform: translateY(-2px); }
+.vault__notify .icon { width: 16px; height: 16px; flex: none; }
+@media (max-width: 1280px) { .vault__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 989px) { .vault__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 749px) {
+  .vault__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vault__item .pcard__title { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .vault__low { animation: none; } }

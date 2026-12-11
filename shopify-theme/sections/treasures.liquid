@@ -17,13 +17,42 @@
         {%- if coll != blank -%}<a class="btn btn--gold" data-magnetic href="{{ coll.url }}">{{ section.settings.btn_label }}</a>{%- endif -%}
       </div>
     </div>
-    <div class="vault__row" data-drag-row>
+    {%- liquid
+      assign wa = section.settings.whatsapp | default: settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-'
+      assign shown = 0
+    -%}
+    <div class="vault__grid">
       {%- if coll != blank -%}
-        {%- for product in coll.products limit: section.settings.limit -%}
-          <div class="vault__item" style="--i: {{ forloop.index0 }}">
-            <span class="vault__ribbon">{{ section.settings.ribbon }}</span>
-            {% render 'product-card', product: product, index: forloop.index0 %}
-          </div>
+        {%- for pass in (1..2) -%}
+          {%- for product in coll.products -%}
+            {%- if pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- liquid
+              assign shown = shown | plus: 1
+              assign stock = 0
+              assign tracked = false
+              for v in product.variants
+                if v.inventory_management == 'shopify'
+                  assign tracked = true
+                  if v.inventory_quantity > 0
+                    assign stock = stock | plus: v.inventory_quantity
+                  endif
+                endif
+              endfor
+            -%}
+            <div class="vault__item{% unless product.available %} is-out{% endunless %}">
+              <span class="vault__ribbon">{{ section.settings.ribbon }}</span>
+              {%- if product.available and tracked and stock < section.settings.low_stock -%}
+                <span class="vault__low">{{ section.settings.low_label }}</span>
+              {%- endif -%}
+              {% render 'product-card', product: product, index: shown %}
+              {%- unless product.available -%}
+                {%- capture msg -%}{{ section.settings.notify_msg }} {{ product.title }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
+                <a class="vault__notify" target="_blank" rel="noopener" href="{% if wa != blank %}https://wa.me/{{ wa }}?text={{ msg | url_encode }}{% else %}{{ routes.root_url }}pages/contact{% endif %}">{% render 'icon', name: 'whatsapp' %}<span>{{ section.settings.notify_label }}</span></a>
+              {%- endunless -%}
+            </div>
+          {%- endfor -%}
         {%- endfor -%}
       {%- endif -%}
     </div>
@@ -34,14 +63,19 @@
   "name": "كنوز ليالي",
   "settings": [
     { "type": "collection", "id": "collection", "label": "الكوليكشن" },
-    { "type": "text", "id": "pill", "label": "الشارة", "default": "رجعت بطلبكم · كميات محدودة" },
+    { "type": "text", "id": "pill", "label": "الشارة", "default": "رجعت بطلبكم" },
     { "type": "text", "id": "title", "label": "العنوان", "default": "كنوز ليالي" },
     { "type": "richtext", "id": "text", "label": "وصف", "default": "<p>موديلات اتطلبت كتير واختفت… ورجعنالها تاني. خديها قبل ما تتقفل الخزنة.</p>" },
     { "type": "text", "id": "stat_label", "label": "تحت الرقم", "default": "موديل رجعوا" },
     { "type": "text", "id": "stat2", "label": "ميزة", "default": "بنفس المقاسات بالوزن" },
     { "type": "text", "id": "ribbon", "label": "شريط الكارت", "default": "كنز" },
     { "type": "text", "id": "btn_label", "label": "الزرار", "default": "افتحي الخزنة" },
-    { "type": "range", "id": "limit", "label": "عدد المنتجات", "min": 4, "max": 16, "step": 1, "default": 12 },
+    { "type": "range", "id": "limit", "label": "عدد المنتجات", "min": 4, "max": 24, "step": 1, "default": 14 },
+    { "type": "range", "id": "low_stock", "label": "شارة (فاضل قطع قليلة) لما المخزون أقل من", "min": 3, "max": 50, "step": 1, "default": 20 },
+    { "type": "text", "id": "low_label", "label": "نص شارة المخزون القليل", "default": "فاضل قطع قليلة" },
+    { "type": "text", "id": "notify_label", "label": "زرار المنتج اللي خلص", "default": "بلّغيني لما ترجع" },
+    { "type": "text", "id": "notify_msg", "label": "رسالة الواتساب الجاهزة", "default": "السلام عليكم، عاوزة أعرف لما يرجع موديل" },
+    { "type": "text", "id": "whatsapp", "label": "رقم واتساب (لو فاضي بياخد رقم إعدادات الثيم)", "info": "بالصيغة الدولية من غير +، مثال: 201000000000" },
     { "type": "select", "id": "look", "label": "البنت", "options": [{"value": "khaleeji", "label": "عباية خليجي"}, {"value": "cloche", "label": "عبايه كلوش"}, {"value": "greycape", "label": "كاب جوخ"}, {"value": "princess", "label": "عبايه اميرتي"}, {"value": "dress", "label": "دريس ليالي"}], "default": "princess" }
   ],
   "presets": [{ "name": "كنوز ليالي" }]
